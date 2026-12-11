@@ -84,7 +84,7 @@ export async function POST(request:NextRequest){
    }
    if(s.metadata?.kind==="shop"&&s.payment_status==="paid"){
     const lines=await getStripe().checkout.sessions.listLineItems(s.id,{limit:20});
-    const items=lines.data.map((x:any)=>({description:x.description,quantity:x.quantity,amount_total:x.amount_total,currency:x.currency}));
+    const items=lines.data.map((x:any)=>({description:x.description,quantity:x.quantity,amount_total:x.amount_total,currency:x.currency,section:s.metadata?.section||"gym"}));
     const pi=objectId(s.payment_intent);
     const {error:oe}=await db.from("shop_orders").upsert({stripe_checkout_session_id:s.id,stripe_payment_intent_id:pi,customer_email:s.customer_details?.email||s.customer_email||null,amount_total:Number(s.amount_total||0),currency:String(s.currency||"gbp"),items},{onConflict:"stripe_checkout_session_id"});
     if(oe)throw oe;
