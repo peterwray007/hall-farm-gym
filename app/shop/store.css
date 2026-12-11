@@ -48,3 +48,9 @@
 .new-store button:focus-visible,.new-store select:focus-visible{outline:2px solid #d6e8bb;outline-offset:2px}
 @media(max-width:700px){.new-store{padding-top:16px!important}.new-store .store-switch{gap:8px}.new-store .shop-grid{grid-template-columns:1fr}.new-store .shop-category{padding:14px 0!important}.new-store .shop-product{padding:11px}.new-store .store-brand img{width:108px;height:54px}}
 @media(max-width:350px){.new-store .shop-product{gap:6px;padding:9px}.new-store .shop-qty{grid-template-columns:44px 19px 44px;gap:2px}.new-store .shop-product h3{font-size:14px}}
+
+/* Separate attendance from package quantity. */
+.new-store .store-pt-people{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px;border-top:1px solid #425449;padding-top:9px;font-size:12px;color:#cbd9c9}
+.new-store .store-pt-people>div{display:flex;gap:4px}
+.new-store .store-pt-people button{min-height:44px;border:1px solid #526050;border-radius:7px;background:#1b271e;color:#e1eadd;padding:8px 12px;font-size:13px;font-weight:650}
+.new-store .store-pt-people button[aria-pressed=true]{background:#a3b99c;color:#142019;border-color:#a3b99c}

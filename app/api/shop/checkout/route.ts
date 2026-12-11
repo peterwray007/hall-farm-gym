@@ -1,5 +1,6 @@
 import {NextRequest,NextResponse} from "next/server";
 import Stripe from "stripe";
+import {ptPrice,ptSessions} from "../../../../lib/pt-pricing";
 import {adminClient} from "../../../../lib/supabase-server";
 export const runtime="nodejs";
 const SITE=process.env.NEXT_PUBLIC_SITE_URL||"https://www.hallfarmgym.com";
@@ -16,7 +17,7 @@ export async function POST(req:NextRequest){
   const ids=[...new Set(raw.map((x:any)=>x.id))];
   if(ids.length!==raw.length)return NextResponse.json({error:"Duplicate shop item."},{status:400});
   const db=adminClient();
-  const {data:products,error}=await db.from("shop_products").select("id,name,price_pence,sizes,active,category_id").in("id",ids).eq("active",true);
+  const {data:products,error}=await db.from("shop_products").select("id,name,slug,price_pence,sizes,active,category_id").in("id",ids).eq("active",true);
   if(error)throw error;
   const map=new Map((products||[]).map((p:any)=>[p.id,p]));
   const {data:cats,error:ce}=await db.from("shop_categories").select("id,slug").in("id",[...new Set((products||[]).map(p=>p.category_id))]).eq("active",true);
@@ -32,9 +33,13 @@ export async function POST(req:NextRequest){
    if(requestedSection&&requestedSection!==section)return NextResponse.json({error:"Please check out each shop separately."},{status:400});
    const sizes=Array.isArray(p.sizes)?p.sizes:[];const size=sizes.length?String(item.size||""):"";
    if(sizes.length&&!sizes.includes(size))return NextResponse.json({error:"Choose a valid size for "+p.name+"."},{status:400});
-   const label=size?p.name+" · "+size:p.name;
-   lines.push({price_data:{currency:"gbp",unit_amount:p.price_pence,product_data:{name:label}},quantity});
-   summary.push({id:p.id,name:p.name,quantity,size:size||null,unit_amount:p.price_pence});
+   const people=item.people===undefined?1:item.people;
+   const isPT=section==="wrayfitness"&&ptSessions(p.slug)>0;
+   if((people!==1&&people!==2)||(!isPT&&people!==1))return NextResponse.json({error:"Invalid number of people for this item."},{status:400});
+   const unit=isPT?ptPrice(p.price_pence,p.slug,people):p.price_pence;
+   const label=p.name+(size?" · "+size:"")+(isPT?(people===2?" · 2 people":" · 1 person"):"");
+   lines.push({price_data:{currency:"gbp",unit_amount:unit,product_data:{name:label}},quantity});
+   summary.push({id:p.id,name:label,quantity,size:size||null,people,unit_amount:unit});
   }
   if(sections.size!==1)return NextResponse.json({error:"Please check out each shop separately."},{status:400});
   const section=[...sections][0];
