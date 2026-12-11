@@ -1,30 +1,31 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
 import {supabase} from "../../lib/supabase";
-
+import "./store.css";
 type Category={id:string;slug:string;name:string;sort_order:number};
 type Product={id:string;category_id:string;slug:string;name:string;price_pence:number;sizes:string[];sort_order:number};
 type CartLine={qty:number;size?:string};
-
+type Section="gym"|"wrayfitness";
+const money=(p:number)=>"£"+(p/100).toFixed(2);
 export default function Shop(){
- const[categories,setCategories]=useState<Category[]>([]),[products,setProducts]=useState<Product[]>([]),[cart,setCart]=useState<Record<string,CartLine>>({}),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[msg,setMsg]=useState("");
- useEffect(()=>{(async()=>{const sb=supabase();const[{data:c},{data:p}]=await Promise.all([
-  sb.from("shop_categories").select("id,slug,name,sort_order").order("sort_order"),
-  sb.from("shop_products").select("id,category_id,slug,name,price_pence,sizes,sort_order").order("sort_order")
- ]);setCategories((c||[]) as Category[]);setProducts((p||[]) as Product[]);setLoading(false)})()},[]);
- const selected=useMemo(()=>products.filter(p=>(cart[p.id]?.qty||0)>0),[products,cart]);
+ const[categories,setCategories]=useState<Category[]>([]),[products,setProducts]=useState<Product[]>([]),[cart,setCart]=useState<Record<string,CartLine>>({}),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[msg,setMsg]=useState(""),[section,setSection]=useState<Section>("gym");
+ useEffect(()=>{const query=new URLSearchParams(location.search);if(query.get("section")==="wrayfitness")setSection("wrayfitness");if(query.get("checkout")==="cancelled")setMsg("Checkout cancelled. No payment was taken.");(async()=>{try{const sb=supabase();const[c,p]=await Promise.all([sb.from("shop_categories").select("id,slug,name,sort_order").eq("active",true).order("sort_order"),sb.from("shop_products").select("id,category_id,slug,name,price_pence,sizes,sort_order").eq("active",true).order("sort_order")]);if(c.error||p.error)throw new Error();setCategories((c.data||[]) as Category[]);setProducts((p.data||[]) as Product[])}catch{setMsg("Could not load the shop. Please refresh and try again.")}finally{setLoading(false)}})()},[]);
+ const sectionOf=(p:Product)=>categories.find(c=>c.id===p.category_id)?.slug==="wrayfitness"?"wrayfitness":"gym";
+ const visible=categories.filter(c=>(c.slug==="wrayfitness") === (section==="wrayfitness"));
+ const selected=useMemo(()=>products.filter(p=>(cart[p.id]?.qty||0)>0&&(categories.find(c=>c.id===p.category_id)?.slug==="wrayfitness")===(section==="wrayfitness")),[products,cart,categories,section]);
  const total=selected.reduce((sum,p)=>sum+(cart[p.id]?.qty||0)*p.price_pence,0);
- function add(p:Product){setCart(x=>({...x,[p.id]:{qty:(x[p.id]?.qty||0)+1,size:x[p.id]?.size||(p.sizes?.[0]||undefined)}}))}
+ function add(p:Product){setCart(x=>({...x,[p.id]:{qty:Math.min(10,(x[p.id]?.qty||0)+1),size:x[p.id]?.size||p.sizes?.[0]}}))}
  function remove(p:Product){setCart(x=>{const q=(x[p.id]?.qty||0)-1;const n={...x};if(q<=0)delete n[p.id];else n[p.id]={...n[p.id],qty:q};return n})}
- async function checkout(){
-  if(!selected.length)return;
-  setBusy(true);setMsg("");
-  const items=selected.map(p=>({id:p.id,quantity:cart[p.id].qty,size:cart[p.id].size||null}));
-  const r=await fetch("/api/shop/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items})});
-  const j=await r.json();if(j.url)location.href=j.url;else{setMsg(j.error||"Could not start checkout.");setBusy(false)}
- }
- return <main><section className="shop-page"><p className="eyebrow">HALL FARM GYM SHOP</p><h1>Gym shop</h1><p className="shop-intro">Fancy a drink, snack or some WrayFitness kit? Choose what you’d like below and pay securely on your phone. No account needed.</p>
- {loading&&<p className="emptybooking">Loading the shop…</p>}{!loading&&categories.map(cat=><section className="shop-category" key={cat.id}><div className="shop-category-head"><h2>{cat.name}</h2><span>{cat.slug==="fridge"?"Drinks & snacks available in the gym.":"WrayFitness clothing available in the gym."}</span></div><div className="shop-grid">{products.filter(p=>p.category_id===cat.id).map(p=>{const line=cart[p.id],qty=line?.qty||0;return <article className="shop-product" key={p.id}><div><h3>{p.name}</h3><strong>£{(p.price_pence/100).toFixed(2)}</strong></div>{p.sizes?.length>0&&<label>Size<select value={line?.size||p.sizes[0]} onChange={e=>setCart(x=>({...x,[p.id]:{qty:Math.max(1,x[p.id]?.qty||1),size:e.target.value}}))}>{p.sizes.map(s=><option key={s}>{s}</option>)}</select></label>}<div className="shop-qty"><button className="secondary" onClick={()=>remove(p)} disabled={qty===0} aria-label={"Remove "+p.name}>−</button><span>{qty}</span><button className="primary" onClick={()=>add(p)} aria-label={"Add "+p.name}>+</button></div></article>})}</div></section>)}
- <div className="shop-cart"><div><span>{selected.reduce((n,p)=>n+(cart[p.id]?.qty||0),0)} items</span><strong>£{(total/100).toFixed(2)}</strong></div><button className="primary" disabled={!selected.length||busy} onClick={checkout}>{busy?"Opening checkout…":"Pay now"}</button>{msg&&<p className="bookingmessage">{msg}</p>}</div>
- </section></main>
+ function choose(s:Section){setSection(s);setMsg("");const url=new URL(location.href);url.searchParams.delete("checkout");if(s==="wrayfitness")url.searchParams.set("section",s);else url.searchParams.delete("section");history.replaceState(null,"",url)}
+ async function checkout(){if(!selected.length||busy)return;setBusy(true);setMsg("");try{const items=selected.map(p=>({id:p.id,quantity:cart[p.id].qty,size:cart[p.id].size||null}));const r=await fetch("/api/shop/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items,section})});const j=await r.json();if(!r.ok||!j.url)throw new Error(j.error||"Could not start checkout.");location.href=j.url}catch(e){setMsg(e instanceof Error?e.message:"Could not start checkout.");setBusy(false)}}
+ function count(s:Section){return products.filter(p=>sectionOf(p)===s).reduce((n,p)=>n+(cart[p.id]?.qty||0),0)}
+ return <main><section className="shop-page new-store"><header className="store-brand"><img src="/hall-farm-gym-logo.webp" alt="" width="78" height="78"/><p className="eyebrow">HALL FARM GYM</p><h1>Shop & training</h1><p className="shop-intro">Choose a shop, add what you need and pay securely. No account needed.</p></header>
+ <div className="store-switch" aria-label="Shop sections">{(["gym","wrayfitness"] as Section[]).map(s=><button key={s} type="button" aria-pressed={section===s} disabled={busy} onClick={()=>choose(s)}><strong>{s==="gym"?"Gym Shop":"WrayFitness"}</strong><span>{s==="gym"?"Drinks, snacks & clothing":"Personal training & group sessions"}</span>{count(s)>0&&<small>{count(s)} in basket</small>}</button>)}</div>
+ {section==="wrayfitness"&&<p className="store-note">Pay for your training here. Session times are arranged directly with WrayFitness; payment does not reserve a time or a group place.</p>}
+ {loading&&<p>Loading the shop…</p>}{!loading&&visible.length===0&&!msg&&<p>No items available at the moment.</p>}
+ {!loading&&visible.map(cat=><section className="shop-category" key={cat.id}><div className="shop-category-head"><h2>{cat.slug==="wrayfitness"?"Training sessions":cat.name}</h2><span>{cat.slug==="fridge"?"Available in the gym.":cat.slug==="clothing"?"Available in the gym.":"Choose individual sessions or a PT package."}</span></div><div className="shop-grid">{products.filter(p=>p.category_id===cat.id).map(p=>{const line=cart[p.id],qty=line?.qty||0;const match=p.slug.match(/^pt-(4|8|12)-sessions$/);const sessions=match?Number(match[1]):0;return <article className="shop-product" key={p.id}><div><h3>{p.name}</h3><strong>{money(p.price_pence)}</strong></div>{p.slug==="group-session"&&<p className="store-detail">Per person · select the number of people</p>}{p.slug==="pt-single"&&<p className="store-detail">One 45-minute 1-to-1 session</p>}{sessions>0&&<p className="store-detail">{money(p.price_pence/sessions)} per session{sessions*4000>p.price_pence?" · save "+money(sessions*4000-p.price_pence):""}</p>}
+ {p.sizes?.length>0&&<label>Size<select disabled={busy} value={line?.size||p.sizes[0]} onChange={e=>setCart(x=>({...x,[p.id]:{qty:x[p.id]?.qty||0,size:e.target.value}}))}>{p.sizes.map(s=><option key={s}>{s}</option>)}</select></label>}
+ <div className="shop-qty"><button type="button" className="secondary" onClick={()=>remove(p)} disabled={qty===0||busy} aria-label={"Remove one "+p.name}>−</button><span aria-live="polite">{qty}</span><button type="button" className="primary" disabled={qty>=10||busy} onClick={()=>add(p)} aria-label={"Add one "+p.name}>+</button></div></article>})}</div></section>)}
+ <div className="shop-cart"><div><span>{count(section)} {count(section)===1?"item":"items"} · {section==="gym"?"Gym Shop":"WrayFitness"}</span><strong>{money(total)}</strong></div><button className="primary" disabled={!selected.length||busy} onClick={checkout}>{busy?"Opening checkout…":"Pay now"}</button>{msg&&<p role="status" className="bookingmessage">{msg}</p>}</div>
+ <p className="store-secure">Secure checkout powered by Stripe</p></section></main>
 }

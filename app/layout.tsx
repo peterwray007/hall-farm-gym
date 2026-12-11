@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.hallfarmgym.com"),
   title: "Hall Farm Gym Shop",
-  description: "Pay for drinks, snacks and WrayFitness clothing at Hall Farm Gym.",
+  description: "Shop drinks, snacks, clothing and WrayFitness personal training and group sessions at Hall Farm Gym.",
   icons: { icon: "/icon-192.png", apple: "/apple-touch-icon.png" },
 };
 

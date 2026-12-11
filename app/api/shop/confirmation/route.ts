@@ -9,6 +9,6 @@ export async function GET(req:NextRequest){
   const s=await stripe.checkout.sessions.retrieve(id);
   if(s.metadata?.kind!=="shop")return NextResponse.json({error:"Shop checkout not found."},{status:404});
   const items=await stripe.checkout.sessions.listLineItems(id,{limit:20});
-  return NextResponse.json({paid:s.payment_status==="paid",amount_total:s.amount_total||0,currency:s.currency||"gbp",items:items.data.map(x=>({description:x.description,quantity:x.quantity,amount_total:x.amount_total}))},{headers:{"Cache-Control":"no-store"}});
+  return NextResponse.json({paid:s.payment_status==="paid",section:s.metadata?.section||"gym",amount_total:s.amount_total||0,currency:s.currency||"gbp",items:items.data.map(x=>({description:x.description,quantity:x.quantity,amount_total:x.amount_total}))},{headers:{"Cache-Control":"no-store"}});
  }catch{return NextResponse.json({error:"Could not confirm this payment."},{status:500})}
 }
