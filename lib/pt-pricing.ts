@@ -5,5 +5,7 @@ export function ptSessions(slug:string):number {
  return match?Number(match[1]):0;
 }
 export function ptPrice(basePence:number,slug:string,people:number=1):number {
- return basePence+(people===2?ptSessions(slug)*1000:0);
+ // Joint PT packages have their own prices, independent of solo discounts.
+ const jointPrices:Record<string,number>={"pt-single":5000,"pt-4-sessions":19000,"pt-8-sessions":36000,"pt-12-sessions":52500};
+ return people===2?(jointPrices[slug]??basePence):basePence;
 }
