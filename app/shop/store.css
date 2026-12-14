@@ -54,3 +54,29 @@
 .new-store .store-pt-people>div{display:flex;gap:4px}
 .new-store .store-pt-people button{min-height:44px;border:1px solid #526050;border-radius:7px;background:#1b271e;color:#e1eadd;padding:8px 12px;font-size:13px;font-weight:650}
 .new-store .store-pt-people button[aria-pressed=true]{background:#a3b99c;color:#142019;border-color:#a3b99c}
+
+/* Basket: explicit button colours avoid native iOS white/blue controls. */
+.new-store .store-review{padding:18px;width:min(460px,calc(100% - 32px));color-scheme:dark}
+.new-store .store-review-heading h2{font-size:28px;line-height:1.15}
+.new-store .store-review-heading h2:focus{outline:none}
+.new-store .store-review button{-webkit-appearance:none;appearance:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.new-store .store-review button:disabled{cursor:default}
+.new-store .store-review .store-close{flex:0 0 44px;width:44px;height:44px;min-height:44px;border:0;border-radius:8px;background:transparent;color:#f4f0e7;display:grid;place-items:center;padding:0}
+.new-store .store-review .store-close:hover:not(:disabled){background:#343c29}
+.new-store .store-review-section{margin:0 0 7px}
+.new-store .store-review-list li{padding:10px 0;gap:12px;align-items:flex-start}
+.new-store .store-review-item{min-width:0;overflow-wrap:anywhere}
+.new-store .store-review-item-end{display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0;gap:0}
+.new-store .store-review-item-end>strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.new-store .store-remove{background:transparent;border:0;color:#c5d5b4;font-size:12px;line-height:1.3;text-decoration:underline;text-underline-offset:3px;min-height:32px;padding:5px 0 5px 10px}
+.new-store .store-remove:hover:not(:disabled){color:#f4f0e7}
+.new-store .store-review-total{padding:12px 0;font-size:21px;font-variant-numeric:tabular-nums}
+.new-store .store-review-note{margin:0 0 10px;font-size:12px;line-height:1.5}
+.new-store .store-review .store-pay{min-height:46px;margin-top:8px;padding:11px 12px;border-radius:8px;font-size:16px;font-weight:700}
+.new-store .store-review .primary.store-pay{background:#b3c5a6;color:#182019;border:1px solid #b3c5a6;box-shadow:none}
+.new-store .store-review .primary.store-pay:hover:not(:disabled){background:#c5d5b4;border-color:#c5d5b4;transform:none}
+.new-store .store-review .store-continue{background:transparent;border:1px solid #64765e;color:#f4f0e7}
+.new-store .store-review .store-continue:hover:not(:disabled){background:#343c29;border-color:#a3b99c}
+.new-store .store-review .store-review-secure{margin:12px 0 0;font-size:11px}
+.new-store .store-empty{font-size:14px;color:#cbd9c9;padding:12px 0;margin:0;border-bottom:1px solid #425449}
+@media(max-width:350px){.new-store .store-review{padding:14px}.new-store .store-review-heading h2{font-size:25px}}
