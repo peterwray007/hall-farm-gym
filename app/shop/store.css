@@ -80,3 +80,7 @@
 .new-store .store-review .store-review-secure{margin:12px 0 0;font-size:11px}
 .new-store .store-empty{font-size:14px;color:#cbd9c9;padding:12px 0;margin:0;border-bottom:1px solid #425449}
 @media(max-width:350px){.new-store .store-review{padding:14px}.new-store .store-review-heading h2{font-size:25px}}
+
+@media (min-width:701px) {
+  .new-store .shop-product[data-product="pt-12-sessions"] { grid-column: 2; }
+}
