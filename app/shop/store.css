@@ -81,6 +81,5 @@
 .new-store .store-empty{font-size:14px;color:#cbd9c9;padding:12px 0;margin:0;border-bottom:1px solid #425449}
 @media(max-width:350px){.new-store .store-review{padding:14px}.new-store .store-review-heading h2{font-size:25px}}
 
-@media (min-width:701px) {
-  .new-store .shop-product[data-product="pt-12-sessions"] { grid-column: 2; }
-}
+.new-store .store-pt-people + .store-pt-people { grid-row: 3; }
+.new-store .shop-grid:has(.store-pt-people) { align-items: start; }

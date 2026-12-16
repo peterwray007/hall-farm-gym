@@ -16,8 +16,21 @@ export default function Shop(){
  const sectionOf=(p:Product)=>categories.find(c=>c.id===p.category_id)?.slug==="wrayfitness"?"wrayfitness":"gym";
  const visible=categories.filter(c=>(c.slug==="wrayfitness") === (section==="wrayfitness"));
  const selected=useMemo(()=>products.filter(p=>(cart[p.id]?.qty||0)>0&&(categories.find(c=>c.id===p.category_id)?.slug==="wrayfitness")===(section==="wrayfitness")),[products,cart,categories,section]);
- const singlePrice=products.find(p=>p.slug==="pt-single")?.price_pence;
+ const [ptCount,setPtCount]=useState(1);
  const isPT=(p:Product)=>sectionOf(p)==="wrayfitness"&&ptSessions(p.slug)>0;
+ const ptOptions=products.filter(isPT).sort((a,b)=>ptSessions(a.slug)-ptSessions(b.slug));
+ const activePT=ptOptions.find(p=>ptSessions(p.slug)===ptCount)??ptOptions[0];
+ const solo=ptOptions.find(p=>p.slug==="pt-single");
+ function choosePT(next:Product){
+  if(!activePT||activePT.id===next.id)return;
+  setPtCount(ptSessions(next.slug));
+  setCart(prev=>{
+   const updated={...prev};
+   updated[next.id]=prev[activePT.id]??{qty:0};
+   delete updated[activePT.id];
+   return updated;
+  });
+ }
  const peopleFor=(p:Product)=>isPT(p)?cart[p.id]?.people||1:1;
  const isGroup=(p:Product)=>sectionOf(p)==="wrayfitness"&&p.slug==="group-session";
  const packFor=(p:Product)=>cart[p.id]?.pack??1;
@@ -37,10 +50,14 @@ export default function Shop(){
  <div className="store-switch" aria-label="Shop sections">{(["gym","wrayfitness"] as Section[]).map(s=><button key={s} type="button" aria-pressed={section===s} disabled={busy} onClick={()=>choose(s)}><svg className="store-tab-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{s==="gym"?<><path d="M4 7h16l1 14H3L4 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></>:<><path d="m6.5 17.5 11-11M4 14l6 6M14 4l6 6M2 16l6 6M16 2l6 6"/></>}</svg><strong>{s==="gym"?"Gym Shop":"WrayFitness"}</strong><span>{s==="gym"?"Drinks, snacks & clothing":"PT & group training"}</span>{count(s)>0&&<small>{count(s)} in basket</small>}</button>)}</div>
  {section==="wrayfitness"&&<p className="store-note">Pay for your training here. Session times are arranged directly with WrayFitness; payment does not reserve a time or a group place.</p>}
  {loading&&<p>Loading the shop…</p>}{!loading&&visible.length===0&&!msg&&<p>No items available at the moment.</p>}
- {!loading&&visible.map(cat=><section className="shop-category" key={cat.id}><div className="shop-category-head"><h2>{cat.slug==="wrayfitness"?"Training sessions":cat.name}</h2></div><div className="shop-grid">{products.filter(p=>p.category_id===cat.id).map(p=>{const line=cart[p.id],qty=line?.qty||0;const sessions=isPT(p)?ptSessions(p.slug):0;const people=peopleFor(p);const unit=unitPrice(p);const pack=packFor(p);return <article className="shop-product" data-product={p.slug} key={p.id}><div className="store-product-info"><h3>{isGroup(p)?"Group training":p.name}</h3><strong>{money(unit)}{p.slug==="group-session"&&<small> / person</small>}{sessions>0&&people===2&&<small> total for two</small>}</strong>{isGroup(p)&&<p className="store-detail" aria-live="polite">{pack===1?"Single session":money(unit/pack)+" per session · save "+money(pack*p.price_pence-unit)}<br/>Use − / + for people</p>}{sessions===1&&<p className="store-detail">45-minute {people===2?"joint":"1-to-1"} session</p>}{sessions>1&&<p className="store-detail">{money(unit/sessions)} per session{singlePrice&&sessions*singlePrice>p.price_pence?" · save "+money(sessions*singlePrice-p.price_pence):""}</p>}</div>
+ {!loading&&visible.map(cat=><section className="shop-category" key={cat.id}><div className="shop-category-head"><h2>{cat.slug==="wrayfitness"?"Training sessions":cat.name}</h2></div><div className="shop-grid">{products.filter(p=>p.category_id===cat.id&&(!isPT(p)||p===activePT)).map(p=>{const line=cart[p.id],qty=line?.qty||0;const sessions=isPT(p)?ptSessions(p.slug):0;const people=peopleFor(p);const singlePrice=sessions&&solo?ptPrice(solo.price_pence,solo.slug,people):0;const unit=unitPrice(p);const pack=packFor(p);return <article className="shop-product" key={sessions?"personal-training":p.id}><div className="store-product-info"><h3>{isGroup(p)?"Group training":sessions?"Personal training":p.name}</h3><strong aria-live="polite">{money(unit)}{p.slug==="group-session"&&<small> / person</small>}{sessions>0&&people===2&&<small> total for two</small>}</strong>{isGroup(p)&&<p className="store-detail" aria-live="polite">{pack===1?"Single session":money(unit/pack)+" per session · save "+money(pack*p.price_pence-unit)}<br/>Use − / + for people</p>}{sessions===1&&<p className="store-detail">45-minute {people===2?"joint":"1-to-1"} session</p>}{sessions>1&&<p className="store-detail">{money(unit/sessions)} per session{sessions*singlePrice>unit?" · save "+money(sessions*singlePrice-unit):""}</p>}</div>
  {isGroup(p)&&<div className="store-pt-people" role="group" aria-label="Group sessions per person">
   <span>Sessions per person</span>
   <div>{groupPacks.map(n=><button type="button" key={n} style={{minWidth:44}} aria-label={groupLabel(n)} aria-pressed={pack===n} disabled={busy} onClick={()=>choosePack(p,n)}>{n}</button>)}</div>
+ </div>}
+ {sessions>0&&<div className="store-pt-people" role="group" aria-label="Personal training sessions">
+  <span>Number of sessions</span>
+  <div>{ptOptions.map(option=><button type="button" key={option.id} style={{minWidth:44}} aria-label={option.name} aria-pressed={option.id===p.id} disabled={busy} onClick={()=>choosePT(option)}>{ptSessions(option.slug)}</button>)}</div>
  </div>}
  {sessions>0&&<div className="store-pt-people" role="group" aria-label={"People attending "+p.name}><span>People per session</span><div>{([1,2] as const).map(n=><button type="button" key={n} aria-pressed={people===n} disabled={busy} onClick={()=>choosePeople(p,n)}>{n===1?"1 person":"2 people"}</button>)}</div></div>}
  {p.sizes?.length>0&&<label>Size<select disabled={busy} value={line?.size||p.sizes[0]} onChange={e=>setCart(x=>({...x,[p.id]:{...x[p.id],qty:x[p.id]?.qty||0,size:e.target.value}}))}>{p.sizes.map(s=><option key={s}>{s}</option>)}</select></label>}
