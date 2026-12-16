@@ -1,3 +1,4 @@
+import {validPack,groupPrice,groupLabel} from "../../../../lib/group-pricing";
 import {NextRequest,NextResponse} from "next/server";
 import Stripe from "stripe";
 import {ptPrice,ptSessions} from "../../../../lib/pt-pricing";
@@ -36,8 +37,11 @@ export async function POST(req:NextRequest){
    const people=item.people===undefined?1:item.people;
    const isPT=section==="wrayfitness"&&ptSessions(p.slug)>0;
    if((people!==1&&people!==2)||(!isPT&&people!==1))return NextResponse.json({error:"Invalid number of people for this item."},{status:400});
-   const unit=isPT?ptPrice(p.price_pence,p.slug,people):p.price_pence;
-   const label=p.name+(size?" · "+size:"")+(isPT?(people===2?" · 2 people":" · 1 person"):"");
+   const group=section==="wrayfitness"&&p.slug==="group-session";
+   const pack:unknown=item.pack===undefined?1:item.pack;
+   if(!validPack(pack)||(!group&&pack!==1))return NextResponse.json({error:"Invalid session package."},{status:400});
+   const unit=group?groupPrice(p.price_pence,pack):isPT?ptPrice(p.price_pence,p.slug,people):p.price_pence;
+   const label=group?groupLabel(pack):p.name+(size?" · "+size:"")+(isPT?(people===2?" · 2 people":" · 1 person"):"");
    lines.push({price_data:{currency:"gbp",unit_amount:unit,product_data:{name:label}},quantity});
    summary.push({id:p.id,name:label,quantity,size:size||null,people,unit_amount:unit});
   }
