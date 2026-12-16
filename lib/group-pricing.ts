@@ -6,8 +6,8 @@ export function validPack(value: unknown): value is GroupPack {
 }
 
 export function groupPrice(singlePence: number, count: GroupPack) {
-  const percent = {1: 100, 5: 90, 10: 85, 15: 80};
-  return Math.round(singlePence * percent[count] / 100) * count;
+  const discountPence = {1: 0, 5: 100, 10: 150, 15: 200};
+  return (singlePence - discountPence[count]) * count;
 }
 
 export function groupLabel(count: GroupPack) {
