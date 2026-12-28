@@ -31,7 +31,7 @@ function Home(){
   </div>
  </div>
 }
-const notice="Please wait for Peter to confirm your booking before paying."
+
 function Planner(){
 
  const [sent,review]=useState("")
@@ -106,22 +106,20 @@ function Detail({page}:{page:string}){
  <a className="farmBtn" href="/calendar?session=groups">Enquire about group training <span aria-hidden="true">→</span></a>
  <p className="confirmNote">Please confirm your session with Peter before paying.</p>
  </div>
- const join=page==="/memberships"
- return <section className={join?"farmDetail gymJoin":"farmDetail"}><div><div className="kicker">{join?"GymPod":"WrayFitness · Peter Wray"}</div>
- <h1>{join?"Private gym memberships":"Personal training"}</h1>
- {join?<><p>Book the gym on your own or with a training partner. You’ll have the weights room and the cardio room to yourselves.</p>
+
+ return <section className="farmDetail gymJoin"><div><div className="kicker">GymPod</div>
+ <h1>Private gym memberships</h1>
+ <p>Book the gym on your own or with a training partner. You’ll have the weights room and the cardio room to yourselves.</p>
  <h2>How GymPod works</h2>
  <p>GymPod is the app you use to join and book the gym. The £40 individual membership gives you 10 credits each month. Choose an available time in the app and use one credit to reserve the gym.</p>
- <h2>How to join</h2><ol><li>Open GymPod and tap <b>Memberships</b>.</li><li>For an individual membership, select <b>Stapleford – Hall Farm Gym</b>.</li><li>For joint membership, scroll down to <b>Joint Memberships</b> and select the Hall Farm Gym option.</li></ol><a className="farmBtn" href="/training/join.webp">Open full guide ↗</a></>:<>
- <p>I’m Peter Wray. We’ll start with a chat about what you want to do more easily, whether that’s getting back into sport or keeping up with the kids. Then I’ll show you how to train for it here at Hall Farm.</p><p>BSc (Hons) Strength &amp; Conditioning<br/>Level 3 Personal Trainer · Level 2 Gym Instructor</p><div className="farmRate">One-to-one <b>£40</b></div><div className="farmRate">Joint session <b>£50 for two</b></div>
- <a className="farmBtn" href="/calendar?session=pt">Request a time</a><div className="farmNote">{notice}</div></>}</div>
- <Poster name={join?"join":"longevity"}/></section>
+ <h2>How to join</h2><ol><li>Open GymPod and tap <b>Memberships</b>.</li><li>For an individual membership, select <b>Stapleford – Hall Farm Gym</b>.</li><li>For joint membership, scroll down to <b>Joint Memberships</b> and select the Hall Farm Gym option.</li></ol><a className="farmBtn" href="/training/join.webp">Open full guide ↗</a></div>
+ <Poster name="join"/></section>
 }
-export default function Hub({page}:{page:string}){
+export default function Hub({page,children}:{page:string,children?:React.ReactNode}){
  const [menu,open]=useState(false)
  return <div className="farm"><div className="farmTop"><a href="/"><img src="/hall-farm-gym-logo.webp" alt="Hall Farm Gym"/></a>
  <div className={'farmLinks '+(menu?'expanded':'')}>{links.map(([href,name])=><a key={href} aria-current={page===href?"page":undefined} href={href}>{name}</a>)}</div>
  <Link className="farmShop" href="/shop" target="_self" prefetch={false}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M4 8h16l1 13H3zM8 10V6a4 4 0 018 0v4"/></svg>Shop</Link><button className="farmMenu" aria-expanded={menu} onClick={()=>open(!menu)}>{menu?"Close":"Menu"}</button></div>
- {page==="/"?<Home/>:page==="/calendar"?<Planner/>:<Detail page={page}/>}
+ {page==="/"?<Home/>:page==="/calendar"?<Planner/>:children??<Detail page={page}/>}
  <div className="farmBottom"><a href="https://wa.me/447376246998">Message Peter · 07376 246998</a><a href="mailto:wrayfitness04@gmail.com">wrayfitness04@gmail.com</a></div></div>
 }
