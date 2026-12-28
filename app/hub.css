@@ -132,3 +132,20 @@
 .farm .gymJoin li{font-size:16px;margin:0 0 10px;padding-left:4px}
 .farmOptions a:last-child div{font-size:clamp(20px,1.8vw,29px)}
 @media(min-width:901px) and (max-width:1160px){.farmLinks{gap:1.5vw;font-size:14px}.farmTop img{width:98px}.farmShop{padding:12px 15px}}
+.farm .bookingFlow{width:min(570px,90%);margin:auto;padding:clamp(30px,5vw,72px) 0;min-height:68vh}
+.farm .bookingFlow h1{font:700 clamp(30px,5vw,40px)/1.1 Arial;letter-spacing:-.04em;margin:0 0 20px}
+.farm .bookingFlow p,.farm .bookingFlow .returnPath{font-size:15px;color:var(--sub);margin-bottom:20px;display:block}
+.farm .trainingPath{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);background:var(--surface);padding:22px 18px;border-radius:12px;margin-bottom:12px;font-weight:bold;font-size:21px}
+.trainingPath small{display:block;font-size:14px;font-weight:400;line-height:1.4;color:var(--sub);margin-top:6px}
+.slotRow{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:8px}
+.farm .slotRow button{font-weight:600;font-size:clamp(14px,3.6vw,16px);padding:14px 0;border:1px solid var(--line);background:var(--surface);border-radius:8px}
+.farm .slotRow button[aria-pressed=true]{background:var(--accent);color:var(--pine)}
+.farm .trainingPath:hover,.farm .slotRow button:hover{border-color:var(--lime)}
+.farm .bookingFlow .passCheck{margin:18px 0;font-size:15px}
+.farm .bookingFlow form{border-top:1px solid var(--line);padding-top:20px;max-width:none;font-size:15px}
+.bookingFlow .contactFields,.bookingFlow .ptFields{display:grid;grid-template-columns:2fr 3fr;gap:14px}
+.farm .bookingFlow input:not([type=checkbox]),.farm .bookingFlow select{padding:11px;min-width:0;min-height:44px}
+.bookingFlow summary{cursor:pointer;color:var(--sub)}
+.bookingFlow .farmBtn{width:100%;justify-content:center;margin:20px 0 9px}
+.farm .bookingFlow p.confirmNote{font-size:13px;text-align:center}
+@media(max-width:500px){.bookingFlow .contactFields,.bookingFlow .ptFields{display:block}}

@@ -39,7 +39,7 @@ function Pass(){
  </div>
 }
 function Planner(){
- const [choice,set]=useState("")
+
  const [sent,review]=useState("")
  const [busy,setBusy]=useState(false)
  const latest=useRef(0)
@@ -56,45 +56,50 @@ function Planner(){
   }catch{if(id===latest.current)review("failed")}
   finally{setBusy(false)}
  }
+ const [mode,setMode]=useState("")
+ const [day,setDay]=useState("")
+ const [hour,setHour]=useState("")
  const [pass,setPass]=useState(false)
- function choose(value:string){
-   latest.current++;set(value);review("")
-   requestAnimationFrame(()=>{
-     if(value==="PT"||!value) document.getElementById("bookingTitle")?.focus()
-     else document.getElementById("request")?.scrollIntoView({block:"nearest"})
-   })
- }
+ const pt=mode==="pt"
+ const choice=pt?"PT":day&&hour?day+" at "+hour:""
  useEffect(()=>{
-  const session=new URLSearchParams(location.search||location.hash.split("?")[1]).get("session")
-  if(session==="pt")choose("PT")
-  if(session==="monthly")setPass(true)
+  function sync(){
+   const session=new URLSearchParams(location.search).get("session")
+   setMode(session==="pt"?"pt":session==="monthly"||session==="groups"?"groups":"")
+   setPass(session==="monthly")
+   setDay("");setHour("");review("")
+   latest.current++
+  }
+  sync()
+  window.addEventListener("popstate",sync)
+  return ()=>window.removeEventListener("popstate",sync)
  },[])
- const pt=choice==="PT"
- return <div className="farmPanel bookingPanel">
- <h1 id="bookingTitle" tabIndex={-1}>{pt?"Personal training":"Training calendar"}</h1>
- {pt?<><p>I arrange one-to-one and joint PT separately from the group timetable. Tell me which days and times work for you and I’ll get back to you with my availability.</p>
- <button className="farmText" onClick={()=>choose("")}>← View group times</button></>:<>
- <div className="ptInvite">
- <div><h2>Personal training</h2><p>One-to-one and joint PT times are flexible. Tell me when you’d like to train, even if it’s outside the group timetable.</p></div>
- <button className="farmBtn" onClick={()=>{setPass(false);choose("PT")}}>Enquire about PT</button>
- </div>
- <h2>Group sessions only</h2>
- <p className="groupIntro">Strength &amp; conditioning · Start date to be confirmed</p>
- <div className="farmTimes">{mornings.map(day=><div key={day} className="dayPair"><b>{day}</b><div>{times.map(time=>{
- const slot=day+" at "+time
- return <button key={time} aria-label={slot+" · Strength and conditioning"} aria-pressed={choice===slot} onClick={()=>choose(slot)}>{time}</button>
- })}</div></div>)}</div>
- <label className="passCheck"><input type="checkbox" checked={pass} onChange={e=>{setPass(e.target.checked);if(choice==="PT")set("");review("")}}/>Rolling monthly group pass · {feeLabel}</label>
- {pass&&<p className="passInfo">Choose any of the nine weekly sessions, subject to availability. Peter will confirm your place and arrange the rolling monthly payment with you.</p>}
+ if(sent==="ok")return <div className="bookingFlow" role="status"><h1>Thanks for getting in touch</h1><p>I’ll confirm your session before you pay.</p><a className="farmText" href="/calendar">Back to training</a></div>
+ return <div className="bookingFlow">
+ {!mode?<><h1>How would you like to train?</h1>
+ <a className="trainingPath" href="/calendar?session=pt"><span>Personal training<small>One-to-one or joint · Flexible times</small></span>→</a>
+ <a className="trainingPath" href="/calendar?session=groups"><span>Group training<small>Strength &amp; conditioning · Mon, Wed &amp; Fri</small></span>→</a>
+ </>:<>
+ <a className="returnPath" href="/calendar">← Change training type</a>
+ <h1>{pt?"Personal training":"Group training"}</h1>
+ {pt?<p>Tell me when you’d like to train. PT times are flexible.</p>:<>
+ <p>Strength &amp; conditioning · Start date to be confirmed</p>
+ {([[mornings,day,setDay,"Day"],[times,hour,setHour,"Time"]] as const).map(([options,value,select,label])=>
+ <div key={label} role="group" aria-label={label} className="slotRow">
+ {options.map((option:string)=><button key={option} disabled={busy} type="button" aria-pressed={option===value} onClick={()=>{select(option);review("")}}>{option}</button>)}
+ </div>)}
+ <label className="passCheck"><input type="checkbox" checked={pass} disabled={busy} onChange={e=>setPass(e.target.checked)}/>Rolling monthly pass · {feeLabel}</label>
  </>}
- <aside>{notice} Sending an enquiry doesn’t reserve a place.</aside>
- {choice&&<form key={choice} id="request" onSubmit={submit}>
- {!pt&&<h2>{choice} · Strength &amp; conditioning</h2>}
- {choice!=="PT"&&pass&&<p>Rolling monthly group pass · {feeLabel}</p>}
- {choice==="PT"&&<><label>Session<select name="session"><option>One-to-one</option><option>Joint</option></select></label><label>Preferred days and times<input name="time" maxLength={200} placeholder="e.g. Tuesday evenings or Saturday mornings" required/></label></>}
- <label>Name<input required name="name" maxLength={100}/></label><label>Phone<input required type="tel" name="phone" minLength={7} maxLength={30}/></label><label>Email<input required type="email" name="email" maxLength={254}/></label><label>Training goals (optional)<input name="goals" maxLength={500}/></label>
- <button className="farmBtn" disabled={busy||sent==="ok"}>{busy?"Sending…":sent==="ok"?"Enquiry sent":"Send enquiry"}</button>
- <p role="status">{sent==="ok"?"Thanks. I’ll be in touch to confirm availability. Please wait for confirmation before paying.":sent==="failed"?<>I couldn’t confirm delivery. Please <a className="farmText" href="https://wa.me/447376246998">message me on WhatsApp</a> or email wrayfitness04@gmail.com.</>:null}</p></form>}
+ {choice&&<form id="request" onSubmit={submit}>
+ {pt&&<div className="ptFields"><label>Session<select name="session"><option>One-to-one</option><option>Joint</option></select></label><label>Preferred days and times<input name="time" maxLength={200} placeholder="e.g. Tuesday evenings" required/></label></div>}
+ <label>Name<input autoComplete="name" required name="name" maxLength={100}/></label>
+ <div className="contactFields"><label>Phone<input autoComplete="tel" required type="tel" name="phone" minLength={7} maxLength={30}/></label><label>Email<input autoComplete="email" required type="email" name="email" maxLength={254}/></label></div>
+ <details><summary>Add a training goal (optional)</summary><input aria-label="Training goals" name="goals" maxLength={500}/></details>
+ <button className="farmBtn" disabled={busy}>{busy?"Sending…":"Send enquiry"}</button>
+ <p className="confirmNote">Please wait for Peter to confirm your place before paying.</p>
+ {sent==="failed"&&<p role="alert">Delivery couldn’t be confirmed. <a className="farmText" href="https://wa.me/447376246998">Message Peter on WhatsApp</a>.</p>}
+ </form>}
+ </>}
  </div>
 }
 function Detail({page}:{page:string}){
@@ -111,7 +116,7 @@ function Detail({page}:{page:string}){
  <Pass/><h2 className="packTitle">Single sessions &amp; packs</h2><table className="packList"><thead><tr><th>Sessions</th><th>Per session</th><th>Total per person</th></tr></thead><tbody>
  {groupPacks.map(n=><tr key={n}><td>{n}</td><td>£{(groupPrice(1200,n)/100/n).toFixed(2).replace(/\.00$/,'')}</td><td>£{groupPrice(1200,n)/100}</td></tr>)}
  </tbody></table></>}
- <a className="farmBtn" href={pt?"/calendar?session=pt":"/calendar"}>{pt?"Request a time":"Choose a session"}</a><div className="farmNote">{notice}</div></>}</div>
+ <a className="farmBtn" href={pt?"/calendar?session=pt":"/calendar?session=groups"}>{pt?"Request a time":"Choose a session"}</a><div className="farmNote">{notice}</div></>}</div>
  {pt||join?<Poster name={join?"join":"longevity"}/>:<figure className="farmCoach"><img src="/training/peter.webp" alt="Peter Wray in front of the original fireplace at Hall Farm Gym"/><figcaption><b>Peter Wray</b> · Your coach<br/>BSc (Hons) Strength &amp; Conditioning</figcaption></figure>}</section>
 }
 export default function Hub({page}:{page:string}){
