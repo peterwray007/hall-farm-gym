@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 
 // Keep checkout returns, receipts and the existing fridge QR destination accessible.
-const shopPages = new Set(["/shop", "/shop/success", "/admin"]);
+const shopPages = new Set(["","/personal-training","/groups","/calendar","/memberships","/shop", "/shop/success", "/admin"]);
 const shopEndpoints = new Set([
+  "/api/training",
   "/api/shop/checkout",
   "/api/shop/confirmation",
   "/api/shop/admin",
@@ -15,7 +16,7 @@ const publicFiles = new Set([
 
 export function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname.replace(/\/$/, "");
-  if (shopPages.has(path) || shopEndpoints.has(path) || publicFiles.has(path)) {
+  if (path.startsWith("/training/") || shopPages.has(path) || shopEndpoints.has(path) || publicFiles.has(path)) {
     return NextResponse.next();
   }
   if (path.startsWith("/api/") || !["GET", "HEAD"].includes(request.method)) {

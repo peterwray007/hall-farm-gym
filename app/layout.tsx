@@ -3,8 +3,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.hallfarmgym.com"),
-  title: "Hall Farm Gym Shop",
-  description: "Shop drinks, snacks, clothing and WrayFitness personal training and group sessions at Hall Farm Gym.",
+  title: "Hall Farm Gym | Private gym in Stapleford",
+  description: "Private gym hire, personal training and small groups with WrayFitness in Stapleford, Lincolnshire.",
   icons: { icon: "/icon-192.png", apple: "/apple-touch-icon.png" },
 };
 

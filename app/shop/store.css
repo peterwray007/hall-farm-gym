@@ -98,3 +98,6 @@
 .new-store .training-contact{width:fit-content;margin:16px auto 0;text-decoration:none;color:#dcead6;border:1px solid #687e62;padding-inline:18px}
 .new-store .training-contact:hover{background:#30422e}
 @media(max-width:420px){.new-store .training-card .store-pt-people>div:not(.group-count){width:100%}.new-store .training-card .store-pt-people>div:not(.group-count) button{flex:1 0 auto}.new-store .training-card .store-pt-people{font-size:13px}.new-store .shop-product.training-card{padding:12px}}
+.new-store .store-pass{display:grid;gap:6px;border-radius:10px;padding:16px;background:#343c29;border:1px solid #b1c29a;font-size:14px;line-height:1.45;color:#f4f0e7}
+.new-store .store-pass strong{font-size:17px}
+.new-store .store-pass u{color:#d6e8bb}

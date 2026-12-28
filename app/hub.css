@@ -1,0 +1,134 @@
+.farm{--paper:#f4f0e7;--pine:#182019;--lime:#c5d5b4;--base:#162019;--surface:#202c23;--line:#425449;--accent:#b3c5a6;--sub:#b9c5b8;background:var(--base);color:var(--paper);--pad:max(6vw,(100vw - 1310px)/2);font:16px Arial,sans-serif}
+.farm button{background:none;color:inherit;border:0;padding:0;cursor:pointer}
+.farmTop,.farmLinks,.farmShop,.slideBar,.segments,.farmBottom,.farmRate{display:flex;align-items:center}
+.farmTop,.farmBottom{padding:0 var(--pad);justify-content:space-between;position:relative}
+.farmTop{height:88px;font-size:15px;font-weight:500;z-index:2}
+.farmTop img{display:block;width:128px;height:66px;object-fit:contain}
+.farmLinks{gap:3vw}
+.farmLinks a{padding:10px 0;border-bottom:2px solid transparent}
+.farmLinks a:hover,.farmLinks [aria-current]{border-color:var(--accent)}
+.farmShop,.farm .farmBtn{background:var(--accent);color:var(--pine);border-radius:60px;padding:13px 24px;gap:10px;font-weight:600;font-size:15px}
+.farm .farmMenu{display:none}
+.farmSlide{color:var(--paper);background:linear-gradient(90deg,#101d13ef,#121e16ab 40%,#121e1614 82%),linear-gradient(0deg,#0b110e99,transparent 35%),url(/training/room.webp) center 52%/cover}
+.farmSlide.withArt{background:linear-gradient(110deg,var(--base),#343c29)}
+.farmInner,.farmDetail{display:flex;align-items:center;justify-content:space-between;gap:4vw;padding:40px var(--pad);min-height:clamp(490px,63svh,720px)}
+.farm .kicker,.farmOptions small{font:600 12px Arial;letter-spacing:2px;text-transform:uppercase}
+.farmSlide .kicker{color:var(--lime);display:flex;align-items:center;gap:15px}
+.farmSlide .kicker:before{content:"";width:34px;height:1px;background:currentColor}
+.farm h1,.farm h2{font:400 clamp(46px,5vw,76px)/1 Georgia,serif;margin:24px 0;letter-spacing:-.045em}
+.farm h2{font-size:32px;letter-spacing:-.025em}
+.farmSlide h1{font-size:clamp(62px,7.1vw,116px);line-height:.97}
+.farmSlide em{color:var(--lime)}
+.farm p,.farm li{font:400 18px/1.55 Arial;max-width:490px;margin:0 0 22px;color:inherit}
+.farmSlide p{max-width:435px}
+.farm .farmBtn{display:inline-flex;align-items:center;gap:24px;padding:16px 24px}
+.farmSlide .farmBtn{color:var(--pine);background:var(--lime)}
+.farmBtn span{font-size:20px;line-height:16px}
+.farmBtn:hover,.farmShop:hover{filter:brightness(1.12)}
+.slideBar{gap:12px;padding:0 var(--pad) 30px}
+.slideBar>button{width:45px;height:45px;font-size:22px;border:1px solid #ffffff88;border-radius:50%}
+.slideBar>button:hover{background:#ffffff29}
+.slideBar small{margin-right:10px;letter-spacing:1px}
+.segments{gap:6px;margin-right:auto}
+.segments button{width:43px;padding:15px 0}
+.segments button:after{content:"";display:block;background:#ffffff59;height:3px}
+.segments [aria-current=true]:after{background:var(--lime)}
+.farmOptions,.farmTimes{display:grid;grid-template-columns:repeat(3,1fr)}
+.farmOptions{padding:42px var(--pad)}
+.farmOptions a{padding:6px 3vw;border-left:1px solid var(--line)}
+.farmOptions a:first-child{padding-left:0;border:0}
+.farmOptions a:last-child{padding-right:0}
+.farmOptions small{letter-spacing:1.2px;color:var(--sub);font-size:11px}
+.farmOptions a div{margin-top:9px;font:clamp(23px,2.25vw,38px) Georgia;letter-spacing:-.03em}
+.farmOptions span{float:right;font:22px Arial}
+.farmBottom{background:var(--surface);color:var(--paper);padding-block:26px;font-size:14px;gap:14px;flex-wrap:wrap}
+.farmDetail,.farmPanel{padding:55px var(--pad);background:var(--base);min-height:70vh}
+.farmPanel{padding-inline:max(var(--pad),(100vw - 980px)/2)}
+.farmDetail>div{max-width:540px}
+.posterLink img,.farmDetail>img{width:100%;display:block}
+.farmDetail>img,.farmDetail .posterLink{width:40%;flex-shrink:0}
+.farmInner .posterLink img{width:auto;max-width:38vw;max-height:clamp(410px,55svh,630px);box-shadow:0 15px 45px #131f154a}
+.farmRate{padding:14px 0;justify-content:space-between;border-top:1px solid var(--line)}
+.farm aside{border-left:3px solid var(--accent);padding:12px 18px;background:var(--surface);margin:24px 0;line-height:1.5}
+.farmTimes{gap:15px;margin:28px 0}
+.farmTimes button{padding:22px;text-align:left;background:var(--surface);border-radius:12px;border:1px solid var(--line)}
+.farmTimes strong{display:block;font:42px Georgia;margin:12px 0}
+.farmTimes span{float:right;font-size:14px;background:var(--lime);color:var(--pine);border-radius:20px;padding:3px 9px}
+.farmTimes button[aria-pressed=true]{background:#343c29;color:var(--paper);border-color:#b1c29a}
+.farm .farmText{text-decoration:underline}
+.farm form{max-width:520px}
+.farm label{display:block;margin-bottom:16px}
+.farm input,.farm select{display:block;width:100%;margin-top:6px;background:var(--surface);color:inherit;font-size:16px}
+@media(max-width:900px){
+.farmLinks,.farmLinks.expanded{position:absolute;top:100%;left:0;width:100%;background:var(--surface);padding:18px var(--pad);display:none}
+.farmLinks.expanded,.farm .farmMenu{display:grid}
+.farmTop{height:74px;gap:20px}.farmShop{margin-left:auto;padding:11px 17px}.farmTop img{width:105px}
+.farmOptions,.farmTimes{grid-template-columns:1fr}
+.farmOptions{padding-block:15px}.farmOptions a,.farmOptions a:first-child{padding:20px 0;border:0;border-bottom:1px solid var(--line)}
+.farmInner,.farmDetail{flex-direction:column;align-items:start;justify-content:center}
+.farmSlide h1{font-size:clamp(43px,11.6vw,76px)}
+.farmSlide{background-position:60% center}.farmInner{min-height:480px;background:#10201735}
+.farm p,.farm li{font-size:16px}.farmInner .posterLink img,.farmDetail .posterLink,.farmDetail>img{width:100%;max-width:440px;max-height:none}
+.farmInner .posterLink{width:75%;margin:12px auto 0}.farm .kicker{font-size:10px}
+.segments button{width:26px}.slideBar{gap:8px}.slideBar>button{width:39px;height:39px}
+.farmTimes button{padding:15px}.farmTimes strong{display:inline;font-size:23px;margin:0 12px}.farmTimes{gap:8px}
+}
+.farm section.farmSlide{padding:0;border:none}
+.farm section.farmDetail{padding:clamp(35px,5vw,75px) var(--pad);border:0;background:var(--base);align-items:center;gap:6vw}
+.farm .farmDetail>div{flex:1}
+.farm .farmDetail h1,.farm .farmPanel h1,.farm .farmSlide h1{font-family:Arial,sans-serif;font-weight:700;letter-spacing:-.055em;margin:15px 0 22px}
+.farm .farmSlide h1 em{font:italic .75em Georgia,serif;letter-spacing:-.035em}
+.farm .farmDetail .kicker{color:var(--lime);letter-spacing:1px}
+.farm .farmDetail p{font-size:17px;max-width:550px}
+.farm .farmBtn,.farm .farmShop{border-radius:7px}
+.farmCoach{width:44%;margin:0}
+.farmCoach img{width:100%;aspect-ratio:1.03;object-fit:cover;object-position:42% 45%;display:block;border-radius:5px}
+.farmCoach figcaption{font-size:14px;line-height:1.55;margin-top:12px;color:var(--sub)}
+.farmCoach b{color:var(--paper);font-size:16px}
+.farmMorning{line-height:1.55;font-size:14px;color:var(--sub);border-left:3px solid var(--accent);padding-left:15px}
+.farmMorning b{font-size:17px;color:var(--paper)}
+.farmNote{font-size:14px;line-height:1.5;margin-top:12px}
+.packList{border-collapse:collapse;width:100%;margin:23px 0;color:var(--paper)}
+.packList td,.packList th{text-align:right;padding:10px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.packList th{font-size:13px;color:var(--sub)}
+.packList td:first-child,.packList th:first-child{text-align:left}
+.packList td:last-child{font-weight:700}
+.farmDetail .farmRate:last-of-type{margin-bottom:12px}
+@media(max-width:900px){
+.farm section.farmDetail{align-items:stretch}
+.farm .farmDetail>div,.farmCoach{width:100%;max-width:600px;margin:auto}
+.farmCoach img{aspect-ratio:1.42}
+.farm .farmDetail h1{font-size:clamp(35px,9.7vw,54px)}
+.farm .farmSlide h1{font-size:clamp(38px,10vw,75px)}
+}
+
+.farmTop{border-bottom:1px solid var(--line)}.farmFocus{font-size:16px;line-height:1.4;clear:both}.farmNote{color:var(--sub)}.farmTimes button{position:relative}.farmTimes span{position:absolute;right:14px;top:14px}.farmTimes button:hover{border-color:var(--accent)}
+.morningPass{margin:23px 0;padding:20px;background:#202c23;border:1px solid #829775;border-radius:12px}
+.passHead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:19px}
+.passHead b,.morningPass a,.passValue b{color:var(--lime)}
+.farm .farmDetail .morningPass p{font-size:16px;margin:13px 0;line-height:1.45}
+.passFine,.farm .farmPanel .passInfo{color:#cbd9c9;font-size:14px;line-height:1.45}
+.morningPass a{display:inline-block;margin-top:16px;font-weight:600}
+.farm .packTitle{font:600 18px Arial;letter-spacing:0;margin-bottom:0}
+.farm .packList{margin-top:6px}
+.dayPair>div{display:flex;gap:8px;margin-top:10px}
+.dayPair button{flex:1;font-weight:600;text-align:center;padding:16px 8px;font-size:19px}
+.farm .passCheck{display:flex;gap:10px;align-items:center;cursor:pointer;color:var(--lime);line-height:1.4}
+.farm .passCheck input{width:19px;height:19px;flex-shrink:0;margin:0;accent-color:var(--accent)}
+@media(max-width:900px){.dayPair{display:grid;grid-template-columns:110px 1fr;align-items:center}.dayPair>div{margin:0}.dayPair button{padding:12px 4px}}
+.farmTimes .dayPair button{font-size:17px;padding:13px 2px;min-width:0}
+@media(max-width:480px){.farmTimes .dayPair{display:block}.dayPair>div{margin-top:8px}.farmTimes{gap:20px}}
+.farm .bookingPanel{padding-block:clamp(24px,4vw,54px)}
+.farm .bookingPanel h1{font-size:clamp(30px,5vw,52px);margin:0 0 24px;outline:none}
+.farm .bookingPanel h2{font:650 clamp(22px,3vw,29px)/1.15 Arial,sans-serif;margin:0 0 8px}
+.farm .ptInvite{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(16px,3vw,28px);border:1px solid #64765e;background:var(--surface);border-radius:12px;margin-bottom:32px}
+.farm .ptInvite p,.farm .bookingPanel .groupIntro{font-size:16px;margin:0;line-height:1.45;color:#dbe5d8;max-width:570px}
+.farm .ptInvite .farmBtn{flex-shrink:0}
+.farm .bookingPanel .farmTimes{margin-top:19px}
+@media(max-width:740px){.farm .ptInvite{flex-direction:column;align-items:stretch;gap:14px}.farm .ptInvite .farmBtn{justify-content:center;padding:14px}}
+.farm .gymJoin h1{font-size:clamp(32px,4.1vw,58px);line-height:1.04}
+.farm .gymJoin h2{font:650 22px/1.2 Arial,sans-serif;margin:24px 0 10px}
+.farm .gymJoin ol{padding-left:22px}
+.farm .gymJoin li{font-size:16px;margin:0 0 10px;padding-left:4px}
+.farmOptions a:last-child div{font-size:clamp(20px,1.8vw,29px)}
+@media(min-width:901px) and (max-width:1160px){.farmLinks{gap:1.5vw;font-size:14px}.farmTop img{width:98px}.farmShop{padding:12px 15px}}

@@ -1,5 +1,2 @@
-import { redirect } from "next/navigation";
-
-export default function Home() {
-  redirect("/shop");
-}
+import Hub from "./hub";
+export default function Page(){return <Hub page="/"/>}
