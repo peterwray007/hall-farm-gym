@@ -83,8 +83,13 @@ export async function POST(request:NextRequest){
     if(u.user?.email){try{await sendEmail(u.user.email,"Your Hall Farm Gym extra credits are ready",`<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#18201c"><h1>${credits} extra ${credits===1?"credit":"credits"} added.</h1><p>You paid £${(amount/100).toFixed(2)}. Your purchased-credit balance is now ${balance??0}.</p><p>Purchased credits are separate from your monthly membership allowance and are not removed when that allowance resets. They can be used while you have an active membership.</p><p><a href="https://www.hallfarmgym.com/book">Book the gym</a> · <a href="https://www.hallfarmgym.com/account">View your account</a></p><p>The Hall Farm Gym</p></div>`)}catch(e){console.error("Top-up confirmation email",e)}}
    }
    if(s.metadata?.kind==="shop"&&s.payment_status==="paid"){
-    const lines=await getStripe().checkout.sessions.listLineItems(s.id,{limit:20});
-    const items=lines.data.map((x:any)=>({description:x.description,quantity:x.quantity,amount_total:x.amount_total,currency:x.currency,section:s.metadata?.section||"gym"}));
+    const lines=await getStripe().checkout.sessions.listLineItems(s.id,{limit:100,expand:["data.price.product"]});
+    const items=lines.data.map(x=>{
+     const product=x.price?.product
+     const meta=product&&typeof product!=="string"&&"metadata" in product?product.metadata:null
+     return {description:x.description,quantity:x.quantity,amount_total:x.amount_total,currency:x.currency,
+       section:s.metadata?.section||"gym",training_kind:meta?.training_kind,sessions:meta?.sessions}
+    });
     const pi=objectId(s.payment_intent);
     const {error:oe}=await db.from("shop_orders").upsert({stripe_checkout_session_id:s.id,stripe_payment_intent_id:pi,customer_email:s.customer_details?.email||s.customer_email||null,amount_total:Number(s.amount_total||0),currency:String(s.currency||"gbp"),items},{onConflict:"stripe_checkout_session_id"});
     if(oe)throw oe;

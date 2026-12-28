@@ -1,5 +1,6 @@
 import {NextRequest, NextResponse} from "next/server"
 import {allowRequest} from "../../../lib/rate-limit"
+import {adminClient} from "../../../lib/supabase-server"
 import {sendEmail} from "../../../lib/email"
 import {mornings,times} from "../../../lib/morning-pass"
 
@@ -19,8 +20,15 @@ export async function POST(req:NextRequest){
  const rows=[["Request",type],["Preferred time",pt?time:choice],["Name",name],["Phone",phone],["Email",email],["Goals",goals]]
  try{
   if(!await allowRequest(req,"training-enquiry",5,600))return fail(429)
-  const result=await sendEmail("wrayfitness04@gmail.com","Hall Farm Gym enquiry – "+type,rows.map(([key,value])=>"<p><b>"+key+"</b> "+escapeText(value)+"</p>").join(""))
-  if(result.ok)return NextResponse.json({ok:true})
+  // Keep the inbox and email independent so a delivery outage never loses a saved request.
+  const [saved,delivery]=await Promise.allSettled([
+   adminClient().from("wf_requests").insert({name,phone,email:email.toLowerCase(),preference:pt?time:choice,kind:pt?(session==="Joint"?"joint":"solo"):"group"}),
+   sendEmail("wrayfitness04@gmail.com","Hall Farm Gym enquiry – "+type,rows.map(([key,value])=>"<p><b>"+key+"</b> "+escapeText(value)+"</p>").join(""))
+  ])
+  const stored=saved.status==="fulfilled"&&!saved.value.error
+  const emailed=delivery.status==="fulfilled"&&delivery.value.ok
+  if(!stored||!emailed)console.warn("Enquiry delivery",{stored,emailed})
+  if(stored||emailed)return NextResponse.json({ok:true})
  }catch{}
  return fail(503)
 }

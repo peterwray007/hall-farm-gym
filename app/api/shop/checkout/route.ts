@@ -42,7 +42,10 @@ export async function POST(req:NextRequest){
    if(!validPack(pack)||(!group&&pack!==1))return NextResponse.json({error:"Invalid session package."},{status:400});
    const unit=group?groupPrice(p.price_pence,pack):isPT?ptPrice(p.price_pence,p.slug,people):p.price_pence;
    const label=group?groupLabel(pack):p.name+(size?" · "+size:"")+(isPT?(people===2?" · 2 people":" · 1 person"):"");
-   lines.push({price_data:{currency:"gbp",unit_amount:unit,product_data:{name:label}},quantity});
+   lines.push({price_data:{currency:"gbp",unit_amount:unit,product_data:{name:label,...(group||isPT?{metadata:{
+    training_kind:group?"group":people===2?"joint":"solo",
+    sessions:String(group?pack:ptSessions(p.slug))
+   }}:{})}},quantity});
    summary.push({id:p.id,name:label,quantity,size:size||null,people,unit_amount:unit});
   }
   if(sections.size!==1)return NextResponse.json({error:"Please check out each shop separately."},{status:400});

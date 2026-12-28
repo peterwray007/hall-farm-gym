@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 // Keep checkout returns, receipts and the existing fridge QR destination accessible.
 const shopPages = new Set(["","/personal-training","/groups","/calendar","/memberships","/shop", "/shop/success", "/admin"]);
 const shopEndpoints = new Set([
-  "/api/training",
+  "/api/training", "/api/training/admin",
   "/api/shop/checkout",
   "/api/shop/confirmation",
   "/api/shop/admin",
