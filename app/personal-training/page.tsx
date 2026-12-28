@@ -52,10 +52,6 @@ export default async function Page() {
             <li>Longevity and healthy ageing</li>
             <li>Building confidence in the gym</li>
           </ul>
-          <p>
-            All sessions include individual programming, technique coaching
-            and ongoing progress tracking.
-          </p>
           <h2>Qualifications</h2>
           <ul>
             <li>BSc (Hons) Strength &amp; Conditioning</li>
@@ -69,8 +65,12 @@ export default async function Page() {
         <div className="ptRates" id="prices">
           <h2>Session prices</h2>
           <p>
-            Start with a single session or pay upfront for 4, 8 or 12. The
-            larger the block, the less you pay per session.
+            Every session includes technique coaching and progress tracking.
+            A personalised training programme is only included with PT packages
+            of 4, 8 or 12 sessions.
+          </p>
+          <p>
+            Pay upfront for a package to get a lower rate per session.
           </p>
           {packs.length ? (
             <table aria-label="Personal training prices in pounds">

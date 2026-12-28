@@ -68,6 +68,7 @@ export default function Shop(){
   <span>Number of sessions</span>
   <div>{ptOptions.map(option=><button type="button" key={option.id} style={{minWidth:44}} aria-label={option.name} aria-pressed={option.id===p.id} disabled={busy} onClick={()=>choosePT(option)}>{ptSessions(option.slug)}{ptSessions(option.slug)===12&&<span className="best-value">Best value</span>}</button>)}</div>
  </div>}
+ {sessions>0&&<p className="store-detail" aria-live="polite">{sessions===1?"A personalised training programme is only included with PT packages of 4, 8 or 12 sessions.":"Includes a personalised training programme and ongoing progress tracking."}</p>}
  {sessions>0&&<div className="store-pt-people" role="group" aria-label={"People attending "+p.name}><span>People per session</span><div>{([1,2] as const).map(n=><button type="button" key={n} aria-pressed={people===n} disabled={busy} onClick={()=>choosePeople(p,n)}>{n===1?"1 person":"2 people"}</button>)}</div></div>}
  {isGroup(p)&&<div className="store-pt-people" role="group" aria-label="Group size">
   <span>Number of people</span>
