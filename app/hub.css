@@ -163,3 +163,10 @@
 .groupSummary dl div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:13px 0}
 .groupSummary dd{margin:0;font-weight:600}
 .farm .groupSummary p.confirmNote{font-size:13px;margin-bottom:0}
+@media (min-width:901px) and (max-width:1250px) {
+  .farmTop:has(.trainingLogos) .farmLinks {gap:1.25vw;font-size:14px}
+}
+@media (max-width:440px) {
+  .farmTop:has(.trainingLogos) {gap:12px}
+  .farmTop:has(.trainingLogos) .farmShop {padding:10px 12px}
+}

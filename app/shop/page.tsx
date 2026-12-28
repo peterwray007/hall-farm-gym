@@ -1,4 +1,5 @@
 "use client";
+import TrainingLogos from "../TrainingLogos"
 import {useEffect,useMemo,useRef,useState} from "react";
 import {supabase} from "../../lib/supabase";
 import "./store.css";
@@ -54,7 +55,7 @@ export default function Shop(){
  function choose(s:Section){setSection(s);setMsg("");const url=new URL(location.href);url.searchParams.delete("checkout");if(s==="wrayfitness")url.searchParams.set("section",s);else url.searchParams.delete("section");history.replaceState(null,"",url)}
  async function checkout(){if(!selected.length||busy)return;setBusy(true);setMsg("");try{const items=selected.map(p=>({id:p.id,quantity:cart[p.id].qty,size:cart[p.id].size||null,people:peopleFor(p),pack:isGroup(p)?packFor(p):undefined}));const r=await fetch("/api/shop/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items,section})});const j=await r.json();if(!r.ok||!j.url)throw new Error(j.error||"Could not start checkout.");location.href=j.url}catch(e){setMsg(e instanceof Error?e.message:"Could not start checkout.");setBusy(false)}}
  function count(s:Section){return products.filter(p=>sectionOf(p)===s).reduce((n,p)=>n+(cart[p.id]?.qty||0),0)}
- return <main><section className="shop-page new-store"><div className="store-brand"><img src="/hall-farm-gym-logo.webp" alt="Hall Farm Gym" width="120" height="60"/><h1>Shop</h1><p className="shop-intro"><a href="/">← Hall Farm Gym</a></p></div>
+ return <main><section className="shop-page new-store"><div className="store-brand">{section==="wrayfitness"?<TrainingLogos/>:<img src="/hall-farm-gym-logo.webp" alt="Hall Farm Gym" width="120" height="60"/>}<h1>Shop</h1><p className="shop-intro"><a href="/">← Hall Farm Gym</a></p></div>
  <div className="store-switch" aria-label="Shop sections">{(["gym","wrayfitness"] as Section[]).map(s=><button key={s} type="button" aria-pressed={section===s} disabled={busy} onClick={()=>choose(s)}><svg className="store-tab-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{s==="gym"?<><path d="M4 7h16l1 14H3L4 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></>:<><path d="m6.5 17.5 11-11M4 14l6 6M14 4l6 6M2 16l6 6M16 2l6 6"/></>}</svg><strong>{s==="gym"?"Fridge":"PT & groups"}</strong><span>{s==="gym"?"Drinks, snacks & clothing":"WrayFitness"}</span>{count(s)>0&&<small>{count(s)} in basket</small>}</button>)}</div>
  {section==="wrayfitness"&&<p className="store-note">Please wait for Peter to confirm your booking before paying. <a href="/calendar"><u>Request a session</u></a></p>}
  {loading&&<p>Loading the shop…</p>}{!loading&&visible.length===0&&!msg&&<p>No items available at the moment.</p>}

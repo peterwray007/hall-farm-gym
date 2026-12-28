@@ -359,3 +359,29 @@ label.check>span a{white-space:normal;overflow-wrap:break-word}
  .account-settings-list a{padding:15px 16px;font-size:15px}
  .account-signout{font-size:13px}
 }
+
+.trainingLogos {
+  --badge: 56px;
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  gap: 10px;
+}
+.farmTop .trainingLogos img,
+.new-store .store-brand .trainingLogos img {
+  width: calc(2 * var(--badge));
+  height: var(--badge);
+  margin: 0;
+  object-fit: contain;
+}
+.farmTop .trainingLogos img:last-child,
+.new-store .store-brand .trainingLogos img:last-child {
+  width: var(--badge);
+  border-radius: 50%;
+}
+@media (max-width: 1160px) {
+  .farmTop .trainingLogos { --badge: 44px; gap: 7px; }
+}
+@media (max-width: 390px) {
+  .farmTop .trainingLogos { --badge: 11vw; gap: 5px; }
+}
