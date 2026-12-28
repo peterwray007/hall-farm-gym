@@ -35,38 +35,33 @@ export default async function Page() {
               <span>WrayFitness · Stapleford</span>
             </div>
           </div>
-          <h1>Personal training</h1>
+          <h1>Personal Training</h1>
           <p>
-            Peter Wray offers one-to-one and joint personal training at Hall Farm
-            Gym. The gym is reserved for your session. If you train with a
-            partner, Peter adapts the exercises to each person’s goals and
-            experience.
+            Bespoke one-to-one and joint personal training in a completely
+            private gym, tailored to your goals, experience and lifestyle.
           </p>
           <a className="ptJump" href="#prices">
             View prices and enquire ↓
           </a>
+          <h2>Areas of expertise</h2>
           <ul>
-            <li>
-              <strong>Fat loss</strong>
-              Strength training and practical guidance on eating habits support
-              gradual fat loss while helping you maintain muscle.
-            </li>
-            <li>
-              <strong>Strength and muscle growth</strong>
-              Peter coaches your lifting technique and tracks your weights and
-              reps to help you build strength and muscle over time.
-            </li>
-            <li>
-              <strong>Training for longevity</strong>
-              Sessions combine strength, balance and mobility work to help you
-              stay active and independent as you get older.
-            </li>
+            <li>Fat loss and body composition</li>
+            <li>Strength and muscle development</li>
+            <li>Sports performance and conditioning</li>
+            <li>Mobility and functional fitness</li>
+            <li>Longevity and healthy ageing</li>
+            <li>Building confidence in the gym</li>
           </ul>
-          <p className="ptQual">
-            BSc (Hons) Strength &amp; Conditioning
-            <br />
-            Level 3 Personal Trainer · Level 2 Gym Instructor
+          <p>
+            All sessions include individual programming, technique coaching
+            and ongoing progress tracking.
           </p>
+          <h2>Qualifications</h2>
+          <ul>
+            <li>BSc (Hons) Strength &amp; Conditioning</li>
+            <li>Level 3 Personal Trainer</li>
+            <li>Level 2 Gym Instructor</li>
+          </ul>
           <a className="ptText" href="/training/longevity.webp">
             Training for longevity · View poster ↗
           </a>

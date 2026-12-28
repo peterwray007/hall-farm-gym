@@ -39,20 +39,28 @@
   font: bold 28px/1.1 Arial;
   margin: 0 0 12px;
 }
-.ptGuide ul {
-  padding: 0;
-  list-style: none;
+.farm .ptBio h2 {
+  font-size: 18px;
+  letter-spacing: normal;
+  color: var(--lime);
+  margin: 22px 0 10px;
+}
+.ptBio ul {
+  margin: 0 0 18px;
+  padding-left: 1.15em;
+  list-style: disc;
 }
 .farm .ptGuide li,
 .farm .ptGuide p {
   font: 16px/1.48 Arial;
   margin: 0 0 16px;
 }
-.ptGuide li strong {
-  display: block;
-  color: var(--lime);
+.farm .ptBio li {
+  margin-bottom: 4px;
 }
-.farm .ptGuide .ptQual,
+.ptBio li::marker {
+  color: var(--accent);
+}
 .ptGuide .ptText {
   font-size: 14px;
   color: var(--sub);
