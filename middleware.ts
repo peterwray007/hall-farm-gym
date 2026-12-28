@@ -11,7 +11,7 @@ const shopEndpoints = new Set([
 ]);
 const publicFiles = new Set([
   "/robots.txt", "/sitemap.xml", "/manifest.webmanifest", "/sw.js",
-  "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png", "/hall-farm-gym-logo.webp",
+  "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png", "/hall-farm-gym-logo.webp", "/wray-fitness-logo.webp",
 ]);
 
 export function middleware(request: NextRequest) {
