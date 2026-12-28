@@ -2,7 +2,7 @@
 import Link from "next/link"
 import {useState,useRef,useEffect} from "react"
 import {groupPacks,groupPrice} from "../lib/group-pricing"
-import {monthlyFee,feeLabel,mornings,times} from "../lib/morning-pass"
+import {mornings,times} from "../lib/morning-pass"
 import "./hub.css"
 
 const links=[["/","Home"],["/personal-training","Personal training"],["/groups","Groups"],["/calendar","Calendar"],["/memberships","Private gym memberships"]]
@@ -32,15 +32,6 @@ function Home(){
  </div>
 }
 const notice="Please wait for Peter to confirm your booking before paying."
-function Pass(){
- return <div className="morningPass">
- <div className="passHead"><strong>Rolling monthly group pass</strong><b>{feeLabel}</b></div>
- <p>Choose from nine strength and conditioning sessions a week. Come as often as you like and change times to suit you.</p>
- {monthlyFee!==null&&<p className="passValue">At 12 visits in a month, that’s <b>£{(monthlyFee/12).toFixed(2)} per session</b> on average. At 15 visits, you save <b>£{groupPrice(1200,15)/100-monthlyFee}</b> compared with the 15-session pack.</p>}
- <div className="passFine">Your pass renews monthly until you cancel. Groups are limited to six, so please book each session in advance.</div>
- <a href="/calendar?session=monthly">Request a monthly pass →</a>
- </div>
-}
 function Planner(){
 
  const [sent,review]=useState("")
@@ -50,7 +41,7 @@ function Planner(){
   e.preventDefault()
   if(busy||sent==="ok")return
   const id=++latest.current
-  const body=JSON.stringify({...Object.fromEntries(new FormData(e.currentTarget)),choice,pass})
+  const body=JSON.stringify({...Object.fromEntries(new FormData(e.currentTarget)),choice})
   setBusy(true)
   review("")
   try{
@@ -62,14 +53,12 @@ function Planner(){
  const [mode,setMode]=useState("")
  const [day,setDay]=useState("")
  const [hour,setHour]=useState("")
- const [pass,setPass]=useState(false)
  const pt=mode==="pt"
  const choice=pt?"PT":day&&hour?day+" at "+hour:""
  useEffect(()=>{
   function sync(){
    const session=new URLSearchParams(location.search).get("session")
    setMode(session==="pt"?"pt":session==="monthly"||session==="groups"?"groups":"")
-   setPass(session==="monthly")
    setDay("");setHour("");review("")
    latest.current++
   }
@@ -91,7 +80,6 @@ function Planner(){
  <div key={label} role="group" aria-label={label} className="slotRow">
  {options.map((option:string)=><button key={option} disabled={busy} type="button" aria-pressed={option===value} onClick={()=>{select(option);review("")}}>{option}</button>)}
  </div>)}
- <label className="passCheck"><input type="checkbox" checked={pass} disabled={busy} onChange={e=>setPass(e.target.checked)}/>Rolling monthly pass · {feeLabel}</label>
  </>}
  {choice&&<form id="request" onSubmit={submit}>
  {pt&&<div className="ptFields"><label>Session<select name="session"><option>One-to-one</option><option>Joint</option></select></label><label>Preferred days and times<input name="time" maxLength={200} placeholder="e.g. Tuesday evenings" required/></label></div>}
@@ -106,21 +94,28 @@ function Planner(){
  </div>
 }
 function Detail({page}:{page:string}){
- const join=page==="/memberships",pt=page==="/personal-training"
- return <section className={join?"farmDetail gymJoin":"farmDetail"}><div><div className="kicker">{join?"GymPod":pt?"WrayFitness · Peter Wray":"WrayFitness · Stapleford"}</div>
- <h1>{join?"Private gym memberships":pt?"Personal training":"Group training"}</h1>
+ if(page==="/groups")return <div className="bookingFlow groupSummary">
+ <div className="kicker">WrayFitness · Stapleford</div>
+ <h1>Small group training</h1>
+ <p>Strength and conditioning in a private gym, with up to six people per session.</p>
+ <div className="groupSchedule">
+ <strong>{mornings.join(" · ")}</strong>
+ <div>{times.map(time=><span key={time}>{time}</span>)}</div>
+ </div>
+ <dl>{groupPacks.map(n=><div key={n}><dt>{n===1?"Single session":n+" sessions"}</dt><dd>£{groupPrice(1200,n)/100}</dd></div>)}</dl>
+ <a className="farmBtn" href="/calendar?session=groups">Enquire about group training <span aria-hidden="true">→</span></a>
+ <p className="confirmNote">Please confirm your session with Peter before paying.</p>
+ </div>
+ const join=page==="/memberships"
+ return <section className={join?"farmDetail gymJoin":"farmDetail"}><div><div className="kicker">{join?"GymPod":"WrayFitness · Peter Wray"}</div>
+ <h1>{join?"Private gym memberships":"Personal training"}</h1>
  {join?<><p>Book the gym on your own or with a training partner. You’ll have the weights room and the cardio room to yourselves.</p>
  <h2>How GymPod works</h2>
  <p>GymPod is the app you use to join and book the gym. The £40 individual membership gives you 10 credits each month. Choose an available time in the app and use one credit to reserve the gym.</p>
  <h2>How to join</h2><ol><li>Open GymPod and tap <b>Memberships</b>.</li><li>For an individual membership, select <b>Stapleford – Hall Farm Gym</b>.</li><li>For joint membership, scroll down to <b>Joint Memberships</b> and select the Hall Farm Gym option.</li></ol><a className="farmBtn" href="/training/join.webp">Open full guide ↗</a></>:<>
- {pt?<><p>I’m Peter Wray. We’ll start with a chat about what you want to do more easily, whether that’s getting back into sport or keeping up with the kids. Then I’ll show you how to train for it here at Hall Farm.</p><p>BSc (Hons) Strength &amp; Conditioning<br/>Level 3 Personal Trainer · Level 2 Gym Instructor</p><div className="farmRate">One-to-one <b>£40</b></div><div className="farmRate">Joint session <b>£50 for two</b></div></>:<>
- <p>We’ll start with strength work using weights, then finish with a short conditioning circuit. I limit each group to six people so I can adjust the weights and pace to suit you.</p>
- <div className="farmMorning"><b>Strength &amp; conditioning · 7am, 8am &amp; 4pm</b><br/>Monday, Wednesday and Friday · Start date to be confirmed</div>
- <Pass/><h2 className="packTitle">Single sessions &amp; packs</h2><table className="packList"><thead><tr><th>Sessions</th><th>Per session</th><th>Total per person</th></tr></thead><tbody>
- {groupPacks.map(n=><tr key={n}><td>{n}</td><td>£{(groupPrice(1200,n)/100/n).toFixed(2).replace(/\.00$/,'')}</td><td>£{groupPrice(1200,n)/100}</td></tr>)}
- </tbody></table></>}
- <a className="farmBtn" href={pt?"/calendar?session=pt":"/calendar?session=groups"}>{pt?"Request a time":"Choose a session"}</a><div className="farmNote">{notice}</div></>}</div>
- {pt||join?<Poster name={join?"join":"longevity"}/>:<figure className="farmCoach"><img src="/training/peter.webp" alt="Peter Wray in front of the original fireplace at Hall Farm Gym"/><figcaption><b>Peter Wray</b> · Your coach<br/>BSc (Hons) Strength &amp; Conditioning</figcaption></figure>}</section>
+ <p>I’m Peter Wray. We’ll start with a chat about what you want to do more easily, whether that’s getting back into sport or keeping up with the kids. Then I’ll show you how to train for it here at Hall Farm.</p><p>BSc (Hons) Strength &amp; Conditioning<br/>Level 3 Personal Trainer · Level 2 Gym Instructor</p><div className="farmRate">One-to-one <b>£40</b></div><div className="farmRate">Joint session <b>£50 for two</b></div>
+ <a className="farmBtn" href="/calendar?session=pt">Request a time</a><div className="farmNote">{notice}</div></>}</div>
+ <Poster name={join?"join":"longevity"}/></section>
 }
 export default function Hub({page}:{page:string}){
  const [menu,open]=useState(false)

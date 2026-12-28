@@ -81,40 +81,18 @@
 .farm .farmDetail .kicker{color:var(--lime);letter-spacing:1px}
 .farm .farmDetail p{font-size:17px;max-width:550px}
 .farm .farmBtn,.farm .farmShop{border-radius:7px}
-.farmCoach{width:44%;margin:0}
-.farmCoach img{width:100%;aspect-ratio:1.03;object-fit:cover;object-position:42% 45%;display:block;border-radius:5px}
-.farmCoach figcaption{font-size:14px;line-height:1.55;margin-top:12px;color:var(--sub)}
-.farmCoach b{color:var(--paper);font-size:16px}
-.farmMorning{line-height:1.55;font-size:14px;color:var(--sub);border-left:3px solid var(--accent);padding-left:15px}
-.farmMorning b{font-size:17px;color:var(--paper)}
 .farmNote{font-size:14px;line-height:1.5;margin-top:12px}
-.packList{border-collapse:collapse;width:100%;margin:23px 0;color:var(--paper)}
-.packList td,.packList th{text-align:right;padding:10px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.packList th{font-size:13px;color:var(--sub)}
-.packList td:first-child,.packList th:first-child{text-align:left}
-.packList td:last-child{font-weight:700}
 .farmDetail .farmRate:last-of-type{margin-bottom:12px}
 @media(max-width:900px){
 .farm section.farmDetail{align-items:stretch}
-.farm .farmDetail>div,.farmCoach{width:100%;max-width:600px;margin:auto}
-.farmCoach img{aspect-ratio:1.42}
+.farm .farmDetail>div{width:100%;max-width:600px;margin:auto}
 .farm .farmDetail h1{font-size:clamp(35px,9.7vw,54px)}
 
 }
 
 .farmTop{border-bottom:1px solid var(--line)}.farmFocus{font-size:16px;line-height:1.4;clear:both}.farmNote{color:var(--sub)}.farmTimes button{position:relative}.farmTimes span{position:absolute;right:14px;top:14px}.farmTimes button:hover{border-color:var(--accent)}
-.morningPass{margin:23px 0;padding:20px;background:#202c23;border:1px solid #829775;border-radius:12px}
-.passHead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:19px}
-.passHead b,.morningPass a,.passValue b{color:var(--lime)}
-.farm .farmDetail .morningPass p{font-size:16px;margin:13px 0;line-height:1.45}
-.passFine,.farm .farmPanel .passInfo{color:#cbd9c9;font-size:14px;line-height:1.45}
-.morningPass a{display:inline-block;margin-top:16px;font-weight:600}
-.farm .packTitle{font:600 18px Arial;letter-spacing:0;margin-bottom:0}
-.farm .packList{margin-top:6px}
 .dayPair>div{display:flex;gap:8px;margin-top:10px}
 .dayPair button{flex:1;font-weight:600;text-align:center;padding:16px 8px;font-size:19px}
-.farm .passCheck{display:flex;gap:10px;align-items:center;cursor:pointer;color:var(--lime);line-height:1.4}
-.farm .passCheck input{width:19px;height:19px;flex-shrink:0;margin:0;accent-color:var(--accent)}
 @media(max-width:900px){.dayPair{display:grid;grid-template-columns:110px 1fr;align-items:center}.dayPair>div{margin:0}.dayPair button{padding:12px 4px}}
 .farmTimes .dayPair button{font-size:17px;padding:13px 2px;min-width:0}
 @media(max-width:480px){.farmTimes .dayPair{display:block}.dayPair>div{margin-top:8px}.farmTimes{gap:20px}}
@@ -141,7 +119,6 @@
 .farm .slotRow button{font-weight:600;font-size:clamp(14px,3.6vw,16px);padding:14px 0;border:1px solid var(--line);background:var(--surface);border-radius:8px}
 .farm .slotRow button[aria-pressed=true]{background:var(--accent);color:var(--pine)}
 .farm .trainingPath:hover,.farm .slotRow button:hover{border-color:var(--lime)}
-.farm .bookingFlow .passCheck{margin:18px 0;font-size:15px}
 .farm .bookingFlow form{border-top:1px solid var(--line);padding-top:20px;max-width:none;font-size:15px}
 .bookingFlow .contactFields,.bookingFlow .ptFields{display:grid;grid-template-columns:2fr 3fr;gap:14px}
 .farm .bookingFlow input:not([type=checkbox]),.farm .bookingFlow select{padding:11px;min-width:0;min-height:44px}
@@ -174,3 +151,15 @@
  .homePhoto:has(.posterLink){aspect-ratio:4/5}
 }
 @media(max-width:900px){.farmDetail .posterLink{width:100%;max-width:440px;margin-inline:auto}}
+.farm .groupSummary{padding-block:clamp(26px,4vw,52px)}
+.groupSummary .kicker{color:var(--lime);margin-bottom:14px}
+.farm .groupSummary h1{margin-bottom:12px}
+.farm .groupSummary p{font-size:16px;line-height:1.45}
+.groupSchedule{border-top:1px solid var(--line);padding:20px 0}
+.groupSchedule strong{font-size:clamp(15px,4vw,18px)}
+.groupSchedule>div{display:flex;gap:10px;margin-top:14px}
+.groupSchedule span{flex:1;background:var(--surface);padding:13px 0;text-align:center;border-radius:8px;font-weight:600}
+.groupSummary dl{margin:0 0 12px}
+.groupSummary dl div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:13px 0}
+.groupSummary dd{margin:0;font-weight:600}
+.farm .groupSummary p.confirmNote{font-size:13px;margin-bottom:0}
