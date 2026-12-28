@@ -37,22 +37,31 @@ export default async function Page() {
           </div>
           <h1>Personal training</h1>
           <p>
-            Train with me on your own or with a partner. We’ll have Hall Farm
-            Gym to ourselves, so you can learn at your own pace.
+            At Hall Farm, we have the whole gym to ourselves. I coach you
+            one-to-one or with a friend. If you train together, you can have
+            completely different goals and still share a session.
           </p>
-          <a className="ptJump" href="#prices">View prices and enquire ↓</a>
+          <a className="ptJump" href="#prices">
+            View prices and enquire ↓
+          </a>
           <ul>
             <li>
-              <strong>Fat loss</strong>We’ll build a routine around your week
-              and work on everyday habits like portion sizes and daily walks.
+              <strong>Fat loss</strong>
+              I’ll help you lose body fat while keeping your strength. We’ll
+              look at how you eat and train across a typical week and pick
+              changes you can stick to.
             </li>
             <li>
-              <strong>Strength and muscle</strong>I’ll show you how to lift,
-              help you choose the right weights and track your progress.
+              <strong>Strength and muscle growth</strong>
+              I’ll coach your technique and record your lifts. You’ll know when
+              to add weight, when to aim for another rep and how much stronger
+              you’re getting.
             </li>
             <li>
-              <strong>Fitness and mobility</strong>We’ll work on stamina,
-              balance and movement so you can stay active as you get older.
+              <strong>Training for longevity</strong>
+              What do you want to keep doing in ten years’ time? Whether it’s
+              playing sport or walking in the hills, we’ll build the strength,
+              fitness and mobility you need for it.
             </li>
           </ul>
           <p className="ptQual">
@@ -61,14 +70,14 @@ export default async function Page() {
             Level 3 Personal Trainer · Level 2 Gym Instructor
           </p>
           <a className="ptText" href="/training/longevity.webp">
-            View my training for longevity poster ↗
+            Training for longevity · View poster ↗
           </a>
         </div>
         <div className="ptRates" id="prices">
           <h2>Session prices</h2>
           <p>
-            Pay for one session or buy a block for a lower rate. Joint prices
-            cover both of you.
+            Start with a single session or pay upfront for 4, 8 or 12. The
+            larger the block, the less you pay per session.
           </p>
           {packs.length ? (
             <table aria-label="Personal training prices in pounds">
@@ -76,7 +85,7 @@ export default async function Page() {
                 <tr>
                   <th scope="col">Sessions</th>
                   <th scope="col">One-to-one</th>
-                  <th scope="col">Joint PT</th>
+                  <th scope="col">Joint (for two)</th>
                 </tr>
               </thead>
               <tbody>
@@ -85,11 +94,15 @@ export default async function Page() {
                     <th scope="row">{count}</th>
                     <td>
                       {money(solo)}
-                      <small>{money(solo / count)} / session</small>
+                      {count > 1 && (
+                        <small>{money(solo / count)} per session</small>
+                      )}
                     </td>
                     <td>
                       {money(joint)}
-                      <small>{money(joint / count)} / session</small>
+                      {count > 1 && (
+                        <small>{money(joint / count)} per session</small>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -108,16 +121,17 @@ export default async function Page() {
             .filter((p) => p.count === 4)
             .map((p) => (
               <p className="ptExample" key={p.count}>
-                For example, four joint sessions cost {money(p.joint)} in total.
-                Split equally, that’s {money(p.joint / 2)} each for the block.
+                Training together? Four sessions work out at{" "}
+                {money(p.joint / 8)}
+                each per session, or {money(p.joint / 2)} each for all four.
               </p>
             ))}
           <a className="farmBtn" href="/calendar?session=pt">
-            Enquire about PT <span aria-hidden="true">→</span>
+            Ask about availability <span aria-hidden="true">→</span>
           </a>
           <small>
-            Tell me what times suit you. Wait for me to confirm your booking
-            before you pay in the{" "}
+            Send me your preferred days and times. Once I’ve confirmed your
+            booking, you can pay in the{" "}
             <a className="ptText" href="/shop?section=wrayfitness">
               PT shop
             </a>
