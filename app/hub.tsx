@@ -6,35 +6,38 @@ import {monthlyFee,feeLabel,mornings,times} from "../lib/morning-pass"
 import "./hub.css"
 
 const links=[["/","Home"],["/personal-training","Personal training"],["/groups","Groups"],["/calendar","Calendar"],["/memberships","Private gym memberships"]]
-const slides=[
- ["Private gym in Lincolnshire","Hall Farm Gym","Stapleford","Book the gym for yourself or bring a training partner. You’ll have both the weights room and the cardio room to yourselves.","How to join","/memberships",""],
- ["WrayFitness  /  Peter Wray","Training for","longevity.","I’m Peter. I coach people here on the farm, from their first session with weights to training for a sport.","Explore personal training","/personal-training","longevity"],
- ["GymPod  /  Memberships","How to","join.","Open the GymPod app and tap Memberships. Find Stapleford – Hall Farm Gym or scroll down for joint memberships.","See joining guide","/memberships","join"]
-]
 function Poster({name}:{name:string}){
  return <a className="posterLink" href={'/training/'+name+'.webp'} target="_blank" rel="noopener"><img src={'/training/'+name+'.webp'} alt={name==="join"?"How to join Hall Farm Gym in GymPod. Open full size.":"WrayFitness training for longevity poster. Open full size."}/></a>
 }
 function Home(){
  const [index,set]=useState(0)
- const [label,title,em,copy,cta,url,poster]=slides[index]
  const start=useRef(0)
- return <><section className={'farmSlide '+(poster?'withArt':'')} aria-label="Hall Farm Gym highlights" onTouchStart={e=>start.current=e.touches[0].clientX} onTouchEnd={e=>{const dx=e.changedTouches[0].clientX-start.current;if(Math.abs(dx)>65)set((index+(dx<0?1:2))%3)}}>
- <div className="farmInner" aria-live="polite">
- <div><div className="kicker">{label}</div><h1>{title}<br/><em>{em}</em></h1><p>{copy}</p>
- <a className="farmBtn" href={url}>{cta} <span>↗</span></a></div>
- {poster&&<Poster name={poster}/>}</div>
- <div className="slideBar"><div className="segments">{slides.map(([name],i)=><button key={name} onClick={()=>set(i)} aria-label={name} aria-current={index===i}/>)}</div>
- <small>0{index+1} &nbsp; / &nbsp; 03</small>
- <button aria-label="Previous slide" onClick={()=>set((index+2)%3)}>←</button><button aria-label="Next slide" onClick={()=>set((index+1)%3)}>→</button></div>
- </section><div className="farmOptions">{[1,2,4].map((n,i)=><a key={n} href={links[n][0]}><small>{["One-to-one & joint","7am, 8am & 4pm","Book through GymPod"][i]}</small><div>{links[n][1]} <span>↗</span></div></a>)}</div></>
+ const labels=["The weights room","Training for longevity","How to join"]
+ return <div className="gymHome">
+  <div className="gymWelcome">
+   <h1>Hall Farm Gym</h1>
+   <p>A private gym in Stapleford, Lincolnshire.</p>
+   <div className="homeLinks">
+    {[4,1,2].map(n=><a key={n} href={links[n][0]}>{n===2?"Group training":links[n][1]}<span aria-hidden="true">→</span></a>)}
+   </div>
+  </div>
+  <div className="gymGallery" role="region" aria-label="Gym photos and guides"
+   onTouchStart={e=>start.current=e.touches[0].clientX}
+   onTouchEnd={e=>{const dx=e.changedTouches[0].clientX-start.current;if(Math.abs(dx)>65)set(i=>(i+(dx<0?1:2))%3)}}>
+   <div className="homePhoto" aria-live="polite">
+    {index===0?<img src="/training/room.webp" alt="The weights room at Hall Farm Gym in Stapleford" fetchPriority="high"/>:<Poster name={index===1?"longevity":"join"}/>}
+   </div>
+   <div className="galleryTabs">{labels.map((title,i)=><button key={title} aria-label={title} aria-pressed={i===index} onClick={()=>set(i)}/>)}</div>
+  </div>
+ </div>
 }
 const notice="Please wait for Peter to confirm your booking before paying."
 function Pass(){
  return <div className="morningPass">
  <div className="passHead"><strong>Rolling monthly group pass</strong><b>{feeLabel}</b></div>
- <p>Choose from nine strength and conditioning sessions across three days each week. Train as often as you like and switch times from week to week.</p>
+ <p>Choose from nine strength and conditioning sessions a week. Come as often as you like and change times to suit you.</p>
  {monthlyFee!==null&&<p className="passValue">At 12 visits in a month, that’s <b>£{(monthlyFee/12).toFixed(2)} per session</b> on average. At 15 visits, you save <b>£{groupPrice(1200,15)/100-monthlyFee}</b> compared with the 15-session pack.</p>}
- <div className="passFine">Once arranged with Peter, the pass rolls monthly until cancelled. Please reserve your place for each session. Each group has six places, subject to availability.</div>
+ <div className="passFine">Your pass renews monthly until you cancel. Groups are limited to six, so please book each session in advance.</div>
  <a href="/calendar?session=monthly">Request a monthly pass →</a>
  </div>
 }
@@ -77,7 +80,7 @@ function Planner(){
  if(sent==="ok")return <div className="bookingFlow" role="status"><h1>Thanks for getting in touch</h1><p>I’ll confirm your session before you pay.</p><a className="farmText" href="/calendar">Back to training</a></div>
  return <div className="bookingFlow">
  {!mode?<><h1>How would you like to train?</h1>
- <a className="trainingPath" href="/calendar?session=pt"><span>Personal training<small>One-to-one or joint · Flexible times</small></span>→</a>
+ <a className="trainingPath" href="/calendar?session=pt"><span>Personal training<small>One-to-one or joint sessions · Flexible times</small></span>→</a>
  <a className="trainingPath" href="/calendar?session=groups"><span>Group training<small>Strength &amp; conditioning · Mon, Wed &amp; Fri</small></span>→</a>
  </>:<>
  <a className="returnPath" href="/calendar">← Change training type</a>
@@ -106,12 +109,12 @@ function Detail({page}:{page:string}){
  const join=page==="/memberships",pt=page==="/personal-training"
  return <section className={join?"farmDetail gymJoin":"farmDetail"}><div><div className="kicker">{join?"GymPod":pt?"WrayFitness · Peter Wray":"WrayFitness · Stapleford"}</div>
  <h1>{join?"Private gym memberships":pt?"Personal training":"Group training"}</h1>
- {join?<><p>When you book Hall Farm Gym, both the weights room and the cardio room are yours for the whole session. Train solo or with a partner, without sharing the space with anyone else.</p>
+ {join?<><p>Book the gym on your own or with a training partner. You’ll have the weights room and the cardio room to yourselves.</p>
  <h2>How GymPod works</h2>
  <p>GymPod is the app you use to join and book the gym. The £40 individual membership gives you 10 credits each month. Choose an available time in the app and use one credit to reserve the gym.</p>
  <h2>How to join</h2><ol><li>Open GymPod and tap <b>Memberships</b>.</li><li>For an individual membership, select <b>Stapleford – Hall Farm Gym</b>.</li><li>For joint membership, scroll down to <b>Joint Memberships</b> and select the Hall Farm Gym option.</li></ol><a className="farmBtn" href="/training/join.webp">Open full guide ↗</a></>:<>
  {pt?<><p>I’m Peter Wray. We’ll start with a chat about what you want to do more easily, whether that’s getting back into sport or keeping up with the kids. Then I’ll show you how to train for it here at Hall Farm.</p><p>BSc (Hons) Strength &amp; Conditioning<br/>Level 3 Personal Trainer · Level 2 Gym Instructor</p><div className="farmRate">One-to-one <b>£40</b></div><div className="farmRate">Joint session <b>£50 for two</b></div></>:<>
- <p>We’ll start with strength work using weights, then finish with a short conditioning circuit. I keep groups to six so I can adjust the weight and pace for each of you.</p>
+ <p>We’ll start with strength work using weights, then finish with a short conditioning circuit. I limit each group to six people so I can adjust the weights and pace to suit you.</p>
  <div className="farmMorning"><b>Strength &amp; conditioning · 7am, 8am &amp; 4pm</b><br/>Monday, Wednesday and Friday · Start date to be confirmed</div>
  <Pass/><h2 className="packTitle">Single sessions &amp; packs</h2><table className="packList"><thead><tr><th>Sessions</th><th>Per session</th><th>Total per person</th></tr></thead><tbody>
  {groupPacks.map(n=><tr key={n}><td>{n}</td><td>£{(groupPrice(1200,n)/100/n).toFixed(2).replace(/\.00$/,'')}</td><td>£{groupPrice(1200,n)/100}</td></tr>)}

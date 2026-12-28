@@ -4,7 +4,7 @@ export default function manifest():MetadataRoute.Manifest{
   id:"/",
   name:"The Hall Farm Gym",
   short_name:"Hall Farm Gym",
-  description:"Shop drinks, snacks, clothing and WrayFitness personal training and group sessions at Hall Farm Gym.",
+  description:"Buy drinks, snacks and clothing or pay for your WrayFitness sessions at Hall Farm Gym.",
   start_url:"/shop",
   scope:"/",
   display:"standalone",
