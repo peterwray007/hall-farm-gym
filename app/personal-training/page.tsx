@@ -37,9 +37,10 @@ export default async function Page() {
           </div>
           <h1>Personal training</h1>
           <p>
-            At Hall Farm, we have the whole gym to ourselves. I coach you
-            one-to-one or with a friend. If you train together, you can have
-            completely different goals and still share a session.
+            Peter Wray offers one-to-one and joint personal training at Hall Farm
+            Gym. The gym is reserved for your session. If you train with a
+            partner, Peter adapts the exercises to each person’s goals and
+            experience.
           </p>
           <a className="ptJump" href="#prices">
             View prices and enquire ↓
@@ -47,21 +48,18 @@ export default async function Page() {
           <ul>
             <li>
               <strong>Fat loss</strong>
-              I’ll help you lose body fat while keeping your strength. We’ll
-              look at how you eat and train across a typical week and pick
-              changes you can stick to.
+              Strength training and practical guidance on eating habits support
+              gradual fat loss while helping you maintain muscle.
             </li>
             <li>
               <strong>Strength and muscle growth</strong>
-              I’ll coach your technique and record your lifts. You’ll know when
-              to add weight, when to aim for another rep and how much stronger
-              you’re getting.
+              Peter coaches your lifting technique and tracks your weights and
+              reps to help you build strength and muscle over time.
             </li>
             <li>
               <strong>Training for longevity</strong>
-              What do you want to keep doing in ten years’ time? Whether it’s
-              playing sport or walking in the hills, we’ll build the strength,
-              fitness and mobility you need for it.
+              Sessions combine strength, balance and mobility work to help you
+              stay active and independent as you get older.
             </li>
           </ul>
           <p className="ptQual">
@@ -114,24 +112,22 @@ export default async function Page() {
               <a className="ptText" href="/shop?section=wrayfitness">
                 Check the shop
               </a>{" "}
-              or message me for a quote.
+              or message Peter for a quote.
             </p>
           )}
           {packs
             .filter((p) => p.count === 4)
             .map((p) => (
               <p className="ptExample" key={p.count}>
-                Training together? Four sessions work out at{" "}
-                {money(p.joint / 8)}
-                each per session, or {money(p.joint / 2)} each for all four.
+                A block of four joint sessions costs {money(p.joint / 2)} per
+                person. That works out at {money(p.joint / 8)} each per session.
               </p>
             ))}
           <a className="farmBtn" href="/calendar?session=pt">
             Ask about availability <span aria-hidden="true">→</span>
           </a>
           <small>
-            Send me your preferred days and times. Once I’ve confirmed your
-            booking, you can pay in the{" "}
+            Please wait for Peter to confirm your session before paying in the{" "}
             <a className="ptText" href="/shop?section=wrayfitness">
               PT shop
             </a>

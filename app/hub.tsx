@@ -66,7 +66,7 @@ function Planner(){
   window.addEventListener("popstate",sync)
   return ()=>window.removeEventListener("popstate",sync)
  },[])
- if(sent==="ok")return <div className="bookingFlow" role="status"><h1>Thanks for getting in touch</h1><p>I’ll confirm your session before you pay.</p><a className="farmText" href="/calendar">Back to training</a></div>
+ if(sent==="ok")return <div className="bookingFlow" role="status"><h1>Thanks for getting in touch</h1><p>Please wait for Peter to confirm your session before paying.</p><a className="farmText" href="/calendar">Back to training</a></div>
  return <div className="bookingFlow">
  {!mode?<><h1>How would you like to train?</h1>
  <a className="trainingPath" href="/calendar?session=pt"><span>Personal training<small>One-to-one or joint sessions · Flexible times</small></span>→</a>
@@ -74,7 +74,7 @@ function Planner(){
  </>:<>
  <a className="returnPath" href="/calendar">← Change training type</a>
  <h1>{pt?"Personal training":"Group training"}</h1>
- {pt?<p>Tell me when you’d like to train. PT times are flexible.</p>:<>
+ {pt?<p>PT times are flexible. Include your preferred days and times below.</p>:<>
  <p>Strength &amp; conditioning · Start date to be confirmed</p>
  {([[mornings,day,setDay,"Day"],[times,hour,setHour,"Time"]] as const).map(([options,value,select,label])=>
  <div key={label} role="group" aria-label={label} className="slotRow">
