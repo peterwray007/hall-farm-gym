@@ -70,7 +70,7 @@ function WorkoutGallery(){
 function Home(){
  const [index,set]=useState(0)
  const start=useRef(0)
- const labels=["The weights room","Training for longevity","How to join"]
+ const labels=["Personal training with Peter Wray","The weights room","How to join"]
  return <div className="gymHome">
   <div className="gymWelcome">
    <h1>Hall Farm Gym</h1>
@@ -84,7 +84,7 @@ function Home(){
    onTouchStart={e=>start.current=e.touches[0].clientX}
    onTouchEnd={e=>{const dx=e.changedTouches[0].clientX-start.current;if(Math.abs(dx)>65)set(i=>(i+(dx<0?1:2))%3)}}>
    <div className="homePhoto" aria-live="polite">
-    {index===0?<img src="/training/room.webp" alt="The weights room at Hall Farm Gym in Stapleford" fetchPriority="high"/>:<Poster name={index===1?"longevity":"join"}/>}
+    {index===1?<img src="/training/room.webp" alt="The weights room at Hall Farm Gym in Stapleford" fetchPriority="high"/>:<Poster name={index===0?"longevity":"join"}/>}
    </div>
    <div className="galleryTabs">{labels.map((title,i)=><button key={title} aria-label={title} aria-pressed={i===index} onClick={()=>set(i)}/>)}</div>
   </div>
