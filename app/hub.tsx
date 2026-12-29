@@ -78,7 +78,7 @@ function Home(){
   {poster:"join",label:"How to join"}
  ]
  const count=slides.length
- const delay=slides[index].poster?8000:5000
+ const delay=4000
  const [paused,pause]=useState(false)
  const [hover,hold]=useState(false)
  useEffect(()=>{
