@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import SiteAnalytics from "./site-analytics";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.hallfarmgym.com"),
@@ -13,6 +14,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-GB">
       <body>
         {children}
+        <SiteAnalytics />
         <footer className="sitefooter">The Hall Farm Gym · Operated by Peter Wray trading as WrayFitness</footer>
       </body>
     </html>
