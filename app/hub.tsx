@@ -24,7 +24,6 @@ const workouts = [
  ["face-pull","Cable face pull","Strength"],
  ["bench-press","Bench press","Strength"],
  ["pushdowns","Triceps pushdown","Strength"],
- ["treadmill","Treadmill","Conditioning"],
  ["cable-curls","Cable curls","Strength"],
  ["calf-raises","Calf raises","Strength"],
  ["curls","Alternating curls","Strength"]
