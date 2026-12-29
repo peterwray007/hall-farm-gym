@@ -69,7 +69,30 @@ function WorkoutGallery(){
 function Home(){
  const [index,set]=useState(0)
  const start=useRef(0)
- const labels=["Personal training with Peter Wray","The weights room","How to join"]
+ const slides = [
+  {poster:"longevity",label:"Personal training with Peter Wray"},
+  {photo:"strength-room",label:"Squat rack, dumbbells and SkiErg in the strength room"},
+  {photo:"cardio-room",label:"Exercise bike, rowing machine and treadmill in the cardio room"},
+  {photo:"room",label:"The weights room at Hall Farm Gym in Stapleford"},
+  {photo:"bike-and-rower",label:"Exercise bike and rower facing the wall-mounted TV"},
+  {poster:"join",label:"How to join"}
+ ]
+ const count=slides.length
+ const delay=slides[index].poster?8000:5000
+ const [paused,pause]=useState(false)
+ const [hover,hold]=useState(false)
+ useEffect(()=>{
+  const motion=window.matchMedia("(prefers-reduced-motion: reduce)")
+  const respect=()=>{if(motion.matches)pause(true)}
+  respect()
+  motion.addEventListener("change",respect)
+  return ()=>motion.removeEventListener("change",respect)
+ },[])
+ useEffect(()=>{
+  if(paused||hover)return
+  const timer=window.setTimeout(()=>set(i=>(i+1)%count),delay)
+  return ()=>window.clearTimeout(timer)
+ },[index,paused,hover,count,delay])
  return <div className="gymHome">
   <div className="gymWelcome">
    <h1>Hall Farm Gym</h1>
@@ -80,12 +103,21 @@ function Home(){
    </div>
   </div>
   <div className="gymGallery" role="region" aria-label="Gym photos and guides"
+   onPointerEnter={e=>{if(e.pointerType==="mouse")hold(true)}} onPointerLeave={()=>hold(false)}
+   onFocus={e=>{if(e.target.matches(":focus-visible"))pause(true)}}
    onTouchStart={e=>start.current=e.touches[0].clientX}
-   onTouchEnd={e=>{const dx=e.changedTouches[0].clientX-start.current;if(Math.abs(dx)>65)set(i=>(i+(dx<0?1:2))%3)}}>
-   <div className="homePhoto" aria-live="polite">
-    {index===1?<img src="/training/room.webp" alt="The weights room at Hall Farm Gym in Stapleford" fetchPriority="high"/>:<Poster name={index===0?"longevity":"join"}/>}
+   onTouchEnd={e=>{const dx=e.changedTouches[0].clientX-start.current;if(Math.abs(dx)>65)set(i=>(i+(dx<0?1:count-1))%count)}}>
+   <div className="homePhoto" aria-live={paused?"polite":"off"}>
+    {slides.map((slide,i)=><div key={slide.label} hidden={index!==i}>
+     {slide.poster?<Poster name={slide.poster}/>:<img src={"/training/"+slide.photo+".webp"} alt={slide.label}/>}
+    </div>)}
    </div>
-   <div className="galleryTabs">{labels.map((title,i)=><button key={title} aria-label={title} aria-pressed={i===index} onClick={()=>set(i)}/>)}</div>
+   <div className="galleryTabs">
+    {slides.map(({label},i)=><button key={label} aria-label={label} aria-pressed={i===index} onClick={()=>set(i)}/>)}
+    <button className="slideToggle" aria-label={paused?"Play slideshow":"Pause slideshow"} onClick={()=>{hold(false);pause(p=>!p)}}>
+     <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={paused?"M7 4l13 8-13 8z":"M6 5h4v14H6zM14 5h4v14h-4z"}/></svg>
+    </button>
+   </div>
   </div>
  </div>
 }

@@ -191,3 +191,11 @@
 .farm .workoutFilters button[aria-pressed=true]{background:var(--lime);color:var(--pine)}
 .workoutFilters button:hover{border-color:var(--lime)}
 @media(min-width:1200px){.workoutGrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+.homePhoto>div{height:100%;width:100%}
+.farm .galleryTabs .slideToggle:after{display:none}
+.farm .galleryTabs button{max-width:14.28%}
+@media (prefers-reduced-motion:no-preference){
+ .homePhoto>div:not([hidden]){animation:gymReveal .35s ease-out}
+ @keyframes gymReveal{from{opacity:.55}to{opacity:1}}
+}
