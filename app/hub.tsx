@@ -80,13 +80,8 @@ function Home(){
  const count=slides.length
  const delay=4000
  const [paused,pause]=useState(false)
- useEffect(()=>{
-  const motion=window.matchMedia("(prefers-reduced-motion: reduce)")
-  const respect=()=>{if(motion.matches)pause(true)}
-  respect()
-  motion.addEventListener("change",respect)
-  return ()=>motion.removeEventListener("change",respect)
- },[])
+ // Autoplay is enabled on every page load. Reduced motion is handled by CSS
+ // (no transition animation), while the pause button controls slide rotation.
  useEffect(()=>{
   if(paused)return
   const timer=window.setTimeout(()=>set(i=>(i+1)%count),delay)
@@ -112,7 +107,7 @@ function Home(){
    </div>
    <div className="galleryTabs">
     {slides.map(({label},i)=><button key={label} aria-label={label} aria-pressed={i===index} onClick={()=>set(i)}/>)}
-    <button className="slideToggle" aria-label={paused?"Play slideshow":"Pause slideshow"} title={paused?"Play slideshow":"Pause slideshow"} onClick={()=>pause(p=>!p)}>
+    <button type="button" className="slideToggle" aria-label={paused?"Play slideshow":"Pause slideshow"} title={paused?"Play slideshow":"Pause slideshow"} onClick={()=>pause(p=>!p)}>
      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={paused?"M7 4l13 8-13 8z":"M6 5h4v14H6zM14 5h4v14h-4z"}/></svg>
     </button>
    </div>
