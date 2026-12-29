@@ -14,15 +14,18 @@ export async function POST(req:NextRequest){
  const name=field("name"),phone=field("phone"),email=field("email"),goals=field("goals"),choice=field("choice"),time=field("time"),session=field("session")
  if(!name||name.length>100||!/^[-+() 0-9]{7,30}$/.test(phone)||email.length>254||!/^\S+@[^@\s]+\.\S+$/.test(email)||goals.length>500)return fail(400)
  const pt=choice==="PT"
+ const group=choice==="GROUP"
+ const legacyGroup=mornings.some(day=>times.some(t=>choice===day+" at "+t))
  if(data.pass)return fail(400)
- if(pt?(!["One-to-one","Joint"].includes(session)||!time||time.length>200):!mornings.some(day=>times.some(t=>choice===day+" at "+t)))return fail(400)
+ if(pt?(!["One-to-one","Joint"].includes(session)||!time||time.length>200):(!group&&!legacyGroup)||time.length>200)return fail(400)
+ const preference=pt?time:group?(time||"To be arranged"):choice
  const type=pt?session+" PT":"Group training"
- const rows=[["Request",type],["Preferred time",pt?time:choice],["Name",name],["Phone",phone],["Email",email],["Goals",goals]]
+ const rows=[["Request",type],["Availability",preference],["Name",name],["Phone",phone],["Email",email],["Goals",goals]]
  try{
   if(!await allowRequest(req,"training-enquiry",5,600))return fail(429)
   // Keep the inbox and email independent so a delivery outage never loses a saved request.
   const [saved,delivery]=await Promise.allSettled([
-   adminClient().from("wf_requests").insert({name,phone,email:email.toLowerCase(),preference:pt?time:choice,kind:pt?(session==="Joint"?"joint":"solo"):"group"}),
+   adminClient().from("wf_requests").insert({name,phone,email:email.toLowerCase(),preference,kind:pt?(session==="Joint"?"joint":"solo"):"group"}),
    sendEmail("wrayfitness04@gmail.com","Hall Farm Gym enquiry – "+type,rows.map(([key,value])=>"<p><b>"+key+"</b> "+escapeText(value)+"</p>").join(""))
   ])
   const stored=saved.status==="fulfilled"&&!saved.value.error

@@ -3,7 +3,6 @@ import TrainingLogos from "./TrainingLogos"
 import Link from "next/link"
 import {useState,useRef,useEffect} from "react"
 import {groupPacks,groupPrice} from "../lib/group-pricing"
-import {mornings,times} from "../lib/morning-pass"
 import "./hub.css"
 
 const links=[["/","Home"],["/personal-training","Personal training"],["/groups","Groups"],["/calendar","Calendar"],["/memberships","Private gym memberships"]]
@@ -52,15 +51,13 @@ function Planner(){
   finally{setBusy(false)}
  }
  const [mode,setMode]=useState("")
- const [day,setDay]=useState("")
- const [hour,setHour]=useState("")
  const pt=mode==="pt"
- const choice=pt?"PT":day&&hour?day+" at "+hour:""
+ const choice=pt?"PT":mode==="groups"?"GROUP":""
  useEffect(()=>{
   function sync(){
    const session=new URLSearchParams(location.search).get("session")
    setMode(session==="pt"?"pt":session==="monthly"||session==="groups"?"groups":"")
-   setDay("");setHour("");review("")
+   review("")
    latest.current++
   }
   sync()
@@ -71,19 +68,14 @@ function Planner(){
  return <div className="bookingFlow">
  {!mode?<><h1>How would you like to train?</h1>
  <a className="trainingPath" href="/calendar?session=pt"><span>Personal training<small>One-to-one or joint sessions · Flexible times</small></span>→</a>
- <a className="trainingPath" href="/calendar?session=groups"><span>Group training<small>Strength &amp; conditioning · Mon, Wed &amp; Fri</small></span>→</a>
+ <a className="trainingPath" href="/calendar?session=groups"><span>Group training<small>Strength &amp; conditioning · Enquire about availability</small></span>→</a>
  </>:<>
  <a className="returnPath" href="/calendar">← Change training type</a>
  <h1>{pt?"Personal training":"Group training"}</h1>
- {pt?<p>PT times are flexible. Include your preferred days and times below.</p>:<>
- <p>Strength &amp; conditioning · Start date to be confirmed</p>
- {([[mornings,day,setDay,"Day"],[times,hour,setHour,"Time"]] as const).map(([options,value,select,label])=>
- <div key={label} role="group" aria-label={label} className="slotRow">
- {options.map((option:string)=><button key={option} disabled={busy} type="button" aria-pressed={option===value} onClick={()=>{select(option);review("")}}>{option}</button>)}
- </div>)}
- </>}
+ {pt?<p>PT times are flexible. Include your preferred days and times below.</p>:<p>Enquire about small group training and Peter will be in touch to arrange a suitable session.</p>}
  {choice&&<form id="request" onSubmit={submit}>
  {pt&&<div className="ptFields"><label>Session<select name="session"><option>One-to-one</option><option>Joint</option></select></label><label>Preferred days and times<input name="time" maxLength={200} placeholder="e.g. Tuesday evenings" required/></label></div>}
+ {!pt&&<label>Availability (optional)<input name="time" maxLength={200} placeholder="Tell Peter what suits you"/></label>}
  <label>Name<input autoComplete="name" required name="name" maxLength={100}/></label>
  <div className="contactFields"><label>Phone<input autoComplete="tel" required type="tel" name="phone" minLength={7} maxLength={30}/></label><label>Email<input autoComplete="email" required type="email" name="email" maxLength={254}/></label></div>
  <details><summary>Add a training goal (optional)</summary><input aria-label="Training goals" name="goals" maxLength={500}/></details>
@@ -99,12 +91,10 @@ function Detail({page}:{page:string}){
  <div className="kicker">WrayFitness · Stapleford</div>
  <h1>Small group training</h1>
  <p>Strength and conditioning in a private gym, with up to six people per session.</p>
- <div className="groupSchedule">
- <strong>{mornings.join(" · ")}</strong>
- <div>{times.map(time=><span key={time}>{time}</span>)}</div>
- </div>
+
  <dl>{groupPacks.map(n=><div key={n}><dt>{n===1?"Single session":n+" sessions"}</dt><dd>£{groupPrice(1200,n)/100}</dd></div>)}</dl>
  <a className="farmBtn" href="/calendar?session=groups">Enquire about group training <span aria-hidden="true">→</span></a>
+ <a className="farmText" href="/shop?section=wrayfitness">Buy group sessions</a>
  <p className="confirmNote">Please confirm your session with Peter before paying.</p>
  </div>
 
