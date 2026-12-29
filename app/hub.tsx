@@ -78,7 +78,7 @@ function Home(){
   {poster:"join",label:"How to join"}
  ]
  const count=slides.length
- const delay=4000
+ const delay=3000
  const [paused,pause]=useState(false)
  // Autoplay is enabled on every page load. Reduced motion is handled by CSS
  // (no transition animation), while the pause button controls slide rotation.
