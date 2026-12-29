@@ -1,4 +1,4 @@
-import {validPack,groupPrice,groupLabel} from "../../../../lib/group-pricing";
+import {groupPurchasesEnabled,validPack,groupPrice,groupLabel} from "../../../../lib/group-pricing";
 import {NextRequest,NextResponse} from "next/server";
 import Stripe from "stripe";
 import {ptPrice,ptSessions} from "../../../../lib/pt-pricing";
@@ -38,6 +38,7 @@ export async function POST(req:NextRequest){
    const isPT=section==="wrayfitness"&&ptSessions(p.slug)>0;
    if((people!==1&&people!==2)||(!isPT&&people!==1))return NextResponse.json({error:"Invalid number of people for this item."},{status:400});
    const group=section==="wrayfitness"&&p.slug==="group-session";
+   if(group&&!groupPurchasesEnabled)return NextResponse.json({error:"Group training is currently enquiry-only. Please contact Peter to arrange a session."},{status:400});
    const pack:unknown=item.pack===undefined?1:item.pack;
    if(!validPack(pack)||(!group&&pack!==1))return NextResponse.json({error:"Invalid session package."},{status:400});
    const unit=group?groupPrice(p.price_pence,pack):isPT?ptPrice(p.price_pence,p.slug,people):p.price_pence;

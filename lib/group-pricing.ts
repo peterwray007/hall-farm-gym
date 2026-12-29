@@ -1,3 +1,6 @@
+// Set to true when group-session purchases are ready to reopen.
+export const groupPurchasesEnabled: boolean = false;
+
 export const groupPacks = [1, 5, 10, 15] as const;
 export type GroupPack = typeof groupPacks[number];
 
