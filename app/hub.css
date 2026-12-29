@@ -170,3 +170,24 @@
   .farmTop:has(.trainingLogos) {gap:12px}
   .farmTop:has(.trainingLogos) .farmShop {padding:10px 12px}
 }
+
+.farm .workoutGallery{padding:clamp(32px,5vw,80px) var(--pad);border-top:1px solid var(--line)}
+.farm .workoutGallery h2{font:700 clamp(32px,3.6vw,56px)/1.1 Arial,sans-serif;letter-spacing:-.05em;margin:0 0 clamp(22px,3vw,40px)}
+.workoutGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,26px)}
+.farm .workoutGrid button{position:relative;overflow:hidden;border-radius:16px;background:var(--surface);text-align:left;aspect-ratio:9/16;width:100%}
+.workoutGrid video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.workoutGrid span{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:10px;background:linear-gradient(transparent,rgba(0,0,0,.85));padding:28% 6% 7%;color:white;font:600 clamp(15px,1.25vw,20px)/1.15 Arial,sans-serif}
+.workoutGrid svg{width:34px;height:34px;box-sizing:border-box;flex:none;padding:7px;background:var(--paper);color:var(--pine);border-radius:50%}
+.workoutGrid button:hover svg{background:var(--lime)}
+.workoutGrid button:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
+@media(max-width:850px){
+ .workoutGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .workoutGrid span{font-size:14px;gap:7px}
+ .workoutGrid svg{width:27px;height:27px;padding:5px}
+}
+
+.workoutFilters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.farm .workoutFilters button{border:1px solid var(--line);border-radius:28px;padding:12px clamp(10px,1.6vw,24px);font:600 14px/1.2 Arial,sans-serif}
+.farm .workoutFilters button[aria-pressed=true]{background:var(--lime);color:var(--pine)}
+.workoutFilters button:hover{border-color:var(--lime)}
+@media(min-width:1200px){.workoutGrid{grid-template-columns:repeat(5,minmax(0,1fr))}}

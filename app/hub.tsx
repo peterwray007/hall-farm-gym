@@ -9,6 +9,64 @@ const links=[["/","Home"],["/personal-training","Personal training"],["/groups",
 function Poster({name}:{name:string}){
  return <a className="posterLink" href={'/training/'+name+'.webp'} target="_blank" rel="noopener"><img src={'/training/'+name+'.webp'} alt={name==="join"?"How to join Hall Farm Gym in GymPod. Open full size.":"WrayFitness training for longevity poster. Open full size."}/></a>
 }
+const workouts = [
+ ["squat","Barbell squat","Strength"],
+ ["rowing","Rowing","Conditioning"],
+ ["lateral-raises","Lateral raises","Strength"],
+ ["ball-slams","Ball slams","Conditioning"],
+ ["landmine-press","Landmine press","Strength"],
+ ["rdl","Romanian deadlift","Strength"],
+ ["ropes","Battle ropes","Conditioning"],
+ ["incline-press","Incline dumbbell press","Strength"],
+ ["rows","Barbell row","Strength"],
+ ["skierg","SkiErg","Conditioning"],
+ ["overhead-press","Overhead press","Strength"],
+ ["face-pull","Cable face pull","Strength"],
+ ["bench-press","Bench press","Strength"],
+ ["pushdowns","Triceps pushdown","Strength"],
+ ["treadmill","Treadmill","Conditioning"],
+ ["cable-curls","Cable curls","Strength"],
+ ["calf-raises","Calf raises","Strength"],
+ ["curls","Alternating curls","Strength"]
+]
+
+function WorkoutGallery(){
+ const [filter,setFilter] = useState("All")
+ const [active,setActive] = useState("")
+ const current = useRef<HTMLVideoElement | null>(null)
+ return <section className="workoutGallery" id="workout-gallery" aria-labelledby="workout-title">
+  <h2 id="workout-title">Workout gallery</h2>
+  <div className="workoutFilters" role="group" aria-label="Filter workouts">
+   {["All","Strength","Conditioning"].map(name=><button key={name} type="button"
+    aria-pressed={filter===name} onClick={()=>{
+     if(filter===name)return
+     current.current?.pause()
+     setActive("")
+     setFilter(name)
+    }}>{name}</button>)}
+  </div>
+  <div className="workoutGrid">
+   {workouts.filter(w=>filter==="All"||w[2]===filter).map(([slug,title])=>{
+    const playing = active===slug
+    const base = "/training/workouts/"+slug
+    return <button key={slug} type="button" aria-label={(playing?"Pause ":"Play ")+title}
+     onClick={e=>{
+      const video=e.currentTarget.querySelector("video")!
+      if(!video.paused){video.pause();return}
+      if(current.current!==video) current.current?.pause()
+      current.current=video
+      video.play().catch(err=>{if(err.name!=="AbortError") window.location.assign(base+".mp4")})
+     }}>
+     <video muted playsInline loop preload="none" poster={base+".jpg"} src={base+".mp4"}
+      aria-hidden="true" onPlay={()=>setActive(slug)} onPause={()=>setActive(s=>s===slug?"":s)}/>
+     <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+      <path d={playing?"M6 5h4v14H6zM14 5h4v14h-4z":"M7 4l13 8-13 8z"}/>
+     </svg>{title}</span>
+    </button>
+   })}
+  </div>
+ </section>
+}
 function Home(){
  const [index,set]=useState(0)
  const start=useRef(0)
@@ -19,6 +77,7 @@ function Home(){
    <p>A private gym in Stapleford, Lincolnshire.</p>
    <div className="homeLinks">
     {[4,1,2].map(n=><a key={n} href={links[n][0]}>{n===2?"Group training":links[n][1]}<span aria-hidden="true">→</span></a>)}
+    <a href="#workout-gallery">Workout gallery<span aria-hidden="true">↓</span></a>
    </div>
   </div>
   <div className="gymGallery" role="region" aria-label="Gym photos and guides"
@@ -111,6 +170,6 @@ export default function Hub({page,children}:{page:string,children?:React.ReactNo
  return <div className="farm"><div className="farmTop"><a href="/" aria-label="Hall Farm Gym home">{["/personal-training","/groups","/calendar"].includes(page)?<TrainingLogos/>:<img src="/hall-farm-gym-logo.webp" alt="Hall Farm Gym"/>}</a>
  <div className={'farmLinks '+(menu?'expanded':'')}>{links.map(([href,name])=><a key={href} aria-current={page===href?"page":undefined} href={href}>{name}</a>)}</div>
  <Link className="farmShop" href="/shop?section=wrayfitness" target="_self" prefetch={false}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M4 8h16l1 13H3zM8 10V6a4 4 0 018 0v4"/></svg>PT Shop</Link><button className="farmMenu" aria-expanded={menu} onClick={()=>open(!menu)}>{menu?"Close":"Menu"}</button></div>
- {page==="/"?<Home/>:page==="/calendar"?<Planner/>:children??<Detail page={page}/>}
+ {page==="/"?<><Home/><WorkoutGallery/></>:page==="/calendar"?<Planner/>:children??<Detail page={page}/>}
  <div className="farmBottom"><a href="https://wa.me/447376246998">Message Peter · 07376 246998</a><a href="mailto:wrayfitness04@gmail.com">wrayfitness04@gmail.com</a></div></div>
 }
