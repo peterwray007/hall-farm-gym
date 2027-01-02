@@ -239,3 +239,11 @@
 .joinPosters img{width:100%;height:auto;display:block}
 .joinHelp{padding-top:34px}
 @media(max-width:560px){.joinPlans,.joinPosters{grid-template-columns:1fr;gap:14px}.farm .joinSteps li{padding-left:48px}.joinSteps li:before{width:32px;height:32px}.joinDownloads{flex-direction:column;align-items:stretch}.farm .homeCta{flex-basis:140px;padding:14px 12px}.homeCta small{font-size:14px}}
+
+/* Keep the extra navigation link comfortable on desktop and compact widths. */
+@media(min-width:1101px){.farmTop .farmLinks{gap:clamp(12px,1.65vw,24px)}}
+@media(min-width:901px) and (max-width:1100px){
+ .farmLinks,.farmLinks.expanded{position:absolute;top:100%;left:0;width:100%;background:var(--surface);padding:18px var(--pad);display:none}
+ .farmLinks.expanded,.farm .farmMenu{display:grid}
+ .farmTop{gap:20px}.farmShop{margin-left:auto}
+}

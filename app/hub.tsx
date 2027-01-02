@@ -5,7 +5,7 @@ import {useState,useRef,useEffect} from "react"
 import {groupPacks,groupPrice} from "../lib/group-pricing"
 import "./hub.css"
 
-const links=[["/","Home"],["/personal-training","Personal training"],["/groups","Groups"],["/calendar","Enquire today"],["/memberships","Private gym memberships"]]
+const links=[["/","Home"],["/personal-training","Personal training"],["/groups","Groups"],["/calendar","Enquire today"],["/memberships","Private gym memberships"],["/#workout-gallery","Workout gallery"]]
 function Poster({name}:{name:string}){
  return <a className="posterLink" href={'/training/'+name+'.webp'} target="_blank" rel="noopener"><img src={'/training/'+name+'.webp'} alt={name==="join"?"How to join Hall Farm Gym in GymPod. Open full size.":"WrayFitness training for longevity poster. Open full size."}/></a>
 }
@@ -231,7 +231,7 @@ function Detail({page}:{page:string}){
 export default function Hub({page,children}:{page:string,children?:React.ReactNode}){
  const [menu,open]=useState(false)
  return <div className="farm"><div className="farmTop"><a href="/" aria-label="Hall Farm Gym home">{["/personal-training","/groups","/calendar"].includes(page)?<TrainingLogos/>:<img src="/hall-farm-gym-logo.webp" alt="Hall Farm Gym"/>}</a>
- <div className={'farmLinks '+(menu?'expanded':'')}>{links.map(([href,name])=><a key={href} aria-current={page===href?"page":undefined} href={href}>{name}</a>)}</div>
+ <div className={'farmLinks '+(menu?'expanded':'')}>{links.map(([href,name])=><a key={href} aria-current={page===href?"page":undefined} href={href} onClick={()=>open(false)}>{name}</a>)}</div>
  <Link className="farmShop" href="/shop?section=wrayfitness" target="_self" prefetch={false}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M4 8h16l1 13H3zM8 10V6a4 4 0 018 0v4"/></svg>PT Shop</Link><button className="farmMenu" aria-expanded={menu} onClick={()=>open(!menu)}>{menu?"Close":"Menu"}</button></div>
  {page==="/"?<><Home/><WorkoutGallery/></>:page==="/calendar"?<Planner/>:children??<Detail page={page}/>}
  <div className="farmBottom"><a href="https://wa.me/447376246998">Message Peter · 07376 246998</a><a href="mailto:wrayfitness04@gmail.com">wrayfitness04@gmail.com</a></div></div>
