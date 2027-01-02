@@ -96,7 +96,10 @@ function Home(){
   <div className="gymWelcome">
    <h1>Hall Farm Gym</h1>
    <p style={{marginBottom:20}}>A private gym in Stapleford, Lincolnshire.</p>
-   <Link className="farmBtn" href="/calendar" style={{width:"min(100%, 350px)",alignSelf:"flex-start",justifyContent:"space-between",fontSize:20,padding:"16px 24px",marginBottom:24}}><div><strong style={{display:"block",fontSize:20,lineHeight:1.25}}>Personal training</strong><small style={{display:"block",fontSize:15,fontWeight:500,marginTop:4}}>Enquire today</small></div><span aria-hidden="true">→</span></Link>
+   <div className="homeCtas">
+    <Link className="farmBtn homeCta" href="/calendar"><div><strong>Personal training</strong><small>Enquire today</small></div><span aria-hidden="true">→</span></Link>
+    <Link className="farmBtn homeCta" href="/memberships"><div><strong>Gym membership</strong><small>Join today</small></div><span aria-hidden="true">→</span></Link>
+   </div>
    <div className="homeLinks">
     {[4,1,2].map(n=><a key={n} href={links[n][0]}>{n===2?"Group training":links[n][1]}<span aria-hidden="true">→</span></a>)}
     <a href="#workout-gallery">Workout gallery<span aria-hidden="true">↓</span></a>
@@ -108,7 +111,7 @@ function Home(){
    onTouchEnd={e=>{const dx=e.changedTouches[0].clientX-start.current;if(Math.abs(dx)>65)set(i=>(i+(dx<0?1:count-1))%count)}}>
    <div className="homePhoto" aria-live={paused?"polite":"off"}>
     {slides.map((slide,i)=><div key={slide.label} hidden={index!==i}>
-     {slide.poster?<Poster name={slide.poster}/>:<img src={"/training/"+slide.photo+".webp"} alt={slide.label}/>}
+     {slide.poster==="join"?<Link className="posterLink" href="/memberships"><img src="/training/join.webp" alt="How to join Hall Farm Gym – open the membership guide"/></Link>:slide.poster?<Poster name={slide.poster}/>:<img src={"/training/"+slide.photo+".webp"} alt={slide.label}/>}
     </div>)}
    </div>
    <div className="galleryTabs">
@@ -187,13 +190,42 @@ function Detail({page}:{page:string}){
  <p className="confirmNote">Please confirm your session with Peter before paying.</p>
  </div>
 
- return <section className="farmDetail gymJoin"><div><div className="kicker">GymPod</div>
- <h1>Private gym memberships</h1>
- <p>Book the gym on your own or with a training partner. You’ll have the weights room and the cardio room to yourselves.</p>
- <h2>How GymPod works</h2>
- <p>GymPod is the app you use to join and book the gym. The £40 individual membership gives you 10 credits each month. Choose an available time in the app and use one credit to reserve the gym.</p>
- <h2>How to join</h2><ol><li>Open GymPod and tap <b>Memberships</b>.</li><li>For an individual membership, select <b>Stapleford – Hall Farm Gym</b>.</li><li>For joint membership, scroll down to <b>Joint Memberships</b> and select the Hall Farm Gym option.</li></ol><a className="farmBtn" href="/training/join.webp">Open full guide ↗</a></div>
- <Poster name="join"/></section>
+ return <div className="joinGuide">
+  <div className="joinIntro">
+   <h1>Join Hall Farm Gym</h1>
+   <p>Enjoy private access to our strength and cardio rooms, on your own or with a training partner. Choose your membership and book your sessions through the GYMPOD UK app.</p>
+   <div className="joinPlans">
+    <div><h2>Individual</h2><strong>£40<span>/month</span></strong><p>10 booking credits each month for individual access.</p></div>
+    <div><h2>Joint</h2><strong>£60<span>/month</span></strong><p>For two people who want to train together.</p></div>
+   </div>
+  </div>
+  <div className="joinSteps" aria-labelledby="join-steps-title">
+   <h2 id="join-steps-title">How to sign up</h2>
+   <ol>
+    <li><h3>Download the GYMPOD UK app</h3><p>Search for <b>GYMPOD UK</b> by TeamUp Sports, or use the link for your phone below.</p>
+     <div className="joinDownloads">
+      <a className="farmBtn" href="https://apps.apple.com/gb/app/gympod-uk/id6758379877" target="_blank" rel="noopener noreferrer">iPhone · App Store <span aria-hidden="true">↗</span></a>
+      <a className="farmBtn" href="https://play.google.com/store/apps/details?hl=en_GB&amp;id=com.goteamup.app.gympoduk" target="_blank" rel="noopener noreferrer">Android · Google Play <span aria-hidden="true">↗</span></a>
+     </div></li>
+    <li><h3>Create your account</h3><p>Open the app and sign up using your email address. Follow the prompts to enter your details and set up your account. If you already have a GymPod account, simply sign in.</p></li>
+    <li><h3>Choose the correct membership</h3><p>Tap <b>Memberships</b> at the bottom of the app.</p>
+      <p><b>Individual:</b> find <b>Stapleford – Hall Farm Gym</b> under Monthly Memberships and select the £40/month option.</p>
+      <p><b>Joint:</b> scroll down to Joint Memberships and choose the Stapleford / Hall Farm Gym option at £60/month. Make sure you select our location, not the All Sites membership.</p></li>
+    <li><h3>Complete your membership</h3><p>Review the membership details, complete any required forms and follow the payment prompts in the app. Once confirmed, your membership is ready to use.</p></li>
+    <li><h3>Book your first visit</h3><p>Go to <b>Appointments</b> in the app, find Hall Farm Gym in Stapleford and select an available session. Use your membership credits to confirm your booking. Contact Peter to arrange your free gym induction.</p>
+      <a className="farmText" href="https://wa.me/447376246998">Message Peter on WhatsApp →</a></li>
+   </ol>
+  </div>
+  <div className="joinVisuals">
+   <h2>App screenshots and joining guide</h2>
+   <p>Our original joining posters show you where to find Hall Farm Gym and the Memberships tab. The screenshots were taken before opening; use the current membership details above.</p>
+   <div className="joinPosters">
+    <a className="posterLink" href="/training/join-overview.webp" target="_blank" rel="noopener noreferrer"><img src="/training/join-overview.webp" alt="Hall Farm Gym original GymPod membership announcement and app location screenshot" loading="lazy"/></a>
+    <a className="posterLink" href="/training/join-selection.webp" target="_blank" rel="noopener noreferrer"><img src="/training/join-selection.webp" alt="How to find Stapleford Hall Farm Gym in the Memberships tab" loading="lazy"/></a>
+   </div>
+  </div>
+  <div className="joinHelp"><h2>Need a hand joining?</h2><p>Contact Peter if you have any questions about memberships, signing up or booking your first session.</p><a className="farmBtn" href="https://wa.me/447376246998">Message Peter <span aria-hidden="true">→</span></a></div>
+ </div>
 }
 export default function Hub({page,children}:{page:string,children?:React.ReactNode}){
  const [menu,open]=useState(false)

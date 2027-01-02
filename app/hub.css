@@ -199,3 +199,36 @@
  .homePhoto>div:not([hidden]){animation:gymReveal .35s ease-out}
  @keyframes gymReveal{from{opacity:.55}to{opacity:1}}
 }
+
+/* Membership joining guide and homepage calls to action */
+.homeCtas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.farm .homeCta{flex:1 1 180px;min-width:0;justify-content:space-between;gap:10px;padding:16px 18px}
+.homeCta strong{display:block;font-size:clamp(16px,1.5vw,20px);line-height:1.25}
+.homeCta small{display:block;font-size:15px;font-weight:500;margin-top:4px}
+.farm .homeCta:last-child{background:transparent;border:1px solid var(--accent);color:var(--paper)}
+.farm .homeCta:last-child:hover{background:var(--surface)}
+.joinGuide{max-width:1140px;margin:auto;padding:clamp(30px,5vw,70px) var(--pad);box-sizing:content-box}
+.farm .joinGuide h1{font:700 clamp(36px,5.5vw,70px)/1.03 Arial,sans-serif;letter-spacing:-.055em;margin:0 0 18px}
+.farm .joinGuide h2{font:700 clamp(23px,3vw,35px)/1.15 Arial,sans-serif;letter-spacing:-.035em;margin:0 0 16px}
+.farm .joinGuide p{max-width:750px;color:var(--sub);font-size:17px;line-height:1.55;margin:0 0 16px}
+.joinPlans,.joinPosters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.joinPlans{margin:28px 0 44px}
+.joinPlans>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,3vw,28px)}
+.farm .joinPlans h2{font-size:22px;margin:0 0 12px}
+.joinPlans strong{display:block;color:var(--lime);font-size:clamp(32px,4vw,44px);margin-bottom:12px}
+.joinPlans strong span{font-size:15px;font-weight:400;color:var(--sub)}
+.farm .joinPlans p{font-size:16px;margin:0}
+.joinSteps{border-top:1px solid var(--line);padding-top:34px}
+.joinSteps ol{list-style:none;counter-reset:join-step;padding:0;margin:0}
+.farm .joinSteps li{counter-increment:join-step;position:relative;max-width:none;padding:22px 0 22px 58px;margin:0;border-bottom:1px solid var(--line)}
+.joinSteps li:before{content:counter(join-step);position:absolute;top:22px;left:0;background:var(--accent);color:var(--pine);font-weight:700;display:grid;place-items:center;width:38px;height:38px;border-radius:50%}
+.joinSteps h3{font-size:20px;line-height:1.25;margin:6px 0 10px}
+.farm .joinSteps p:last-child{margin-bottom:0}
+.joinDownloads{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.farm .joinDownloads .farmBtn{justify-content:space-between;gap:12px;padding:14px 18px}
+.joinVisuals{padding:40px 0;border-bottom:1px solid var(--line)}
+.joinPosters{margin-top:22px;max-width:900px}
+.joinPosters .posterLink{display:block;overflow:hidden;border-radius:8px;border:1px solid var(--line)}
+.joinPosters img{width:100%;height:auto;display:block}
+.joinHelp{padding-top:34px}
+@media(max-width:560px){.joinPlans,.joinPosters{grid-template-columns:1fr;gap:14px}.farm .joinSteps li{padding-left:48px}.joinSteps li:before{width:32px;height:32px}.joinDownloads{flex-direction:column;align-items:stretch}.farm .homeCta{flex-basis:140px;padding:14px 12px}.homeCta small{font-size:14px}}
