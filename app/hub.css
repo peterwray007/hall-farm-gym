@@ -204,7 +204,14 @@
 .homeCtas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
 .farm .homeCta{flex:1 1 180px;min-width:0;justify-content:space-between;gap:10px;padding:16px 18px}
 .homeCta strong{display:block;font-size:clamp(16px,1.5vw,20px);line-height:1.25}
-.homeCta small{display:block;font-size:15px;font-weight:500;margin-top:4px}
+.homeCta small{display:block;font-size:15px;font-weight:700;margin-top:4px}
+.farm .homeCta{cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.27)}
+.farm .homeCta>span{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--pine);color:var(--paper);font-size:18px;line-height:1}
+.farm .homeCta:last-child>span{background:var(--accent);color:var(--pine)}
+.farm .homeCta:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+.farm .homeCta:active{box-shadow:0 1px 0 rgba(0,0,0,.27)}
+@media(prefers-reduced-motion:no-preference){.farm .homeCta{transition:transform .16s ease,box-shadow .16s ease,background .16s ease}.farm .homeCta:active{transform:translateY(2px)}@media(hover:hover){.farm .homeCta:hover{transform:translateY(-2px);box-shadow:0 5px 0 rgba(0,0,0,.27)}}}
+@media(max-width:560px){.farm .homeCta>span{flex-basis:24px;width:24px;height:24px;font-size:15px}.farm .homeCta{gap:6px}}
 .farm .homeCta:last-child{background:transparent;border:1px solid var(--accent);color:var(--paper)}
 .farm .homeCta:last-child:hover{background:var(--surface)}
 .joinGuide{max-width:1140px;margin:auto;padding:clamp(30px,5vw,70px) var(--pad);box-sizing:content-box}
