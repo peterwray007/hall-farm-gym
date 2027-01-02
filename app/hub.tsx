@@ -5,7 +5,7 @@ import {useState,useRef,useEffect} from "react"
 import {groupPacks,groupPrice} from "../lib/group-pricing"
 import "./hub.css"
 
-const links=[["/","Home"],["/personal-training","Personal training"],["/groups","Groups"],["/calendar","Calendar"],["/memberships","Private gym memberships"]]
+const links=[["/","Home"],["/personal-training","Personal training"],["/groups","Groups"],["/calendar","Enquire today"],["/memberships","Private gym memberships"]]
 function Poster({name}:{name:string}){
  return <a className="posterLink" href={'/training/'+name+'.webp'} target="_blank" rel="noopener"><img src={'/training/'+name+'.webp'} alt={name==="join"?"How to join Hall Farm Gym in GymPod. Open full size.":"WrayFitness training for longevity poster. Open full size."}/></a>
 }
@@ -147,9 +147,9 @@ function Planner(){
   window.addEventListener("popstate",sync)
   return ()=>window.removeEventListener("popstate",sync)
  },[])
- if(sent==="ok")return <div className="bookingFlow" role="status"><h1>Thanks for getting in touch</h1><p>Please wait for Peter to confirm your session before paying.</p><a className="farmText" href="/calendar">Back to training</a></div>
+ if(sent==="ok")return <div className="bookingFlow" role="status"><h1>Thanks for getting in touch</h1><p>Please wait for Peter to confirm your session before paying.</p><a className="farmText" href="/calendar">Back to enquiries</a></div>
  return <div className="bookingFlow">
- {!mode?<><h1>How would you like to train?</h1>
+ {!mode?<><h1>Enquire today</h1>
  <a className="trainingPath" href="/calendar?session=pt"><span>Personal training<small>One-to-one or joint sessions · Flexible times</small></span>→</a>
  <a className="trainingPath" href="/calendar?session=groups"><span>Group training<small>Strength &amp; conditioning · Enquire about availability</small></span>→</a>
  </>:<>
