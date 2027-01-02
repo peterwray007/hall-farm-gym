@@ -10,24 +10,26 @@ function Poster({name}:{name:string}){
  return <a className="posterLink" href={'/training/'+name+'.webp'} target="_blank" rel="noopener"><img src={'/training/'+name+'.webp'} alt={name==="join"?"How to join Hall Farm Gym in GymPod. Open full size.":"WrayFitness training for longevity poster. Open full size."}/></a>
 }
 const workouts = [
- ["squat","Barbell squat","Strength"],
+ ["squat","Barbell squat","Legs"],
  ["rowing","Rowing","Conditioning"],
- ["lateral-raises","Lateral raises","Strength"],
+ ["lateral-raises","Lateral raises","Shoulders"],
  ["ball-slams","Ball slams","Conditioning"],
- ["landmine-press","Landmine press","Strength"],
- ["rdl","Romanian deadlift","Strength"],
+ ["landmine-press","Landmine press","Shoulders"],
+ ["rdl","Romanian deadlift","Legs"],
  ["ropes","Battle ropes","Conditioning"],
- ["incline-press","Incline dumbbell press","Strength"],
- ["rows","Barbell row","Strength"],
+ ["incline-press","Incline dumbbell press","Chest"],
+ ["rows","Barbell row","Back"],
  ["skierg","SkiErg","Conditioning"],
- ["overhead-press","Overhead press","Strength"],
- ["face-pull","Cable face pull","Strength"],
- ["bench-press","Bench press","Strength"],
- ["pushdowns","Triceps pushdown","Strength"],
- ["cable-curls","Cable curls","Strength"],
- ["calf-raises","Calf raises","Strength"],
- ["curls","Alternating curls","Strength"]
+ ["overhead-press","Overhead press","Shoulders"],
+ ["face-pull","Cable face pull","Shoulders"],
+ ["bench-press","Bench press","Chest"],
+ ["pushdowns","Triceps pushdown","Arms"],
+ ["cable-curls","Cable curls","Arms"],
+ ["calf-raises","Calf raises","Legs"],
+ ["curls","Alternating curls","Arms"]
 ]
+
+const workoutGroups = ["Chest","Back","Shoulders","Legs","Arms","Conditioning"]
 
 function WorkoutGallery(){
  const [filter,setFilter] = useState("All")
@@ -36,7 +38,7 @@ function WorkoutGallery(){
  return <section className="workoutGallery" id="workout-gallery" aria-labelledby="workout-title">
   <h2 id="workout-title">Workout gallery</h2>
   <div className="workoutFilters" role="group" aria-label="Filter workouts">
-   {["All","Strength","Conditioning"].map(name=><button key={name} type="button"
+   {["All",...workoutGroups].map(name=><button key={name} type="button"
     aria-pressed={filter===name} onClick={()=>{
      if(filter===name)return
      current.current?.pause()
@@ -44,8 +46,10 @@ function WorkoutGallery(){
      setFilter(name)
     }}>{name}</button>)}
   </div>
-  <div className="workoutGrid">
-   {workouts.filter(w=>filter==="All"||w[2]===filter).map(([slug,title])=>{
+  {(filter==="All"?workoutGroups:[filter]).map(group=><div key={group} style={{marginBottom:32}}>
+   {filter==="All"&&<h3 style={{fontSize:"clamp(20px,2.5vw,28px)",margin:"0 0 16px"}}>{group}</h3>}
+   <div className="workoutGrid">
+   {workouts.filter(w=>w[2]===group).map(([slug,title])=>{
     const playing = active===slug
     const base = "/training/workouts/"+slug
     return <button key={slug} type="button" aria-label={(playing?"Pause ":"Play ")+title}
@@ -63,7 +67,8 @@ function WorkoutGallery(){
      </svg>{title}</span>
     </button>
    })}
-  </div>
+   </div>
+  </div>)}
  </section>
 }
 function Home(){
