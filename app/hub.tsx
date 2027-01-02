@@ -97,8 +97,8 @@ function Home(){
    <h1>Hall Farm Gym</h1>
    <p style={{marginBottom:20}}>A private gym in Stapleford, Lincolnshire.</p>
    <div className="homeCtas">
-    <Link className="farmBtn homeCta" href="/calendar"><div><strong>Personal training</strong><small>Enquire today</small></div><span aria-hidden="true">→</span></Link>
-    <Link className="farmBtn homeCta" href="/memberships"><div><strong>Gym membership</strong><small>Join today</small></div><span aria-hidden="true">→</span></Link>
+    <Link className="farmBtn homeCta" href="/calendar"><div><strong>Enquire today</strong><small style={{fontWeight:500}}>Personal training</small></div><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"block"}}><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></Link>
+    <Link className="farmBtn homeCta" href="/memberships"><div><strong>Join today</strong><small style={{fontWeight:500}}>Gym membership</small></div><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{display:"block"}}><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></Link>
    </div>
    <div className="homeLinks">
     {[4,1,2].map(n=><a key={n} href={links[n][0]}>{n===2?"Group training":links[n][1]}<span aria-hidden="true">→</span></a>)}
