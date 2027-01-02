@@ -12,6 +12,7 @@ function Poster({name}:{name:string}){
 const workouts = [
  ["squat","Barbell squat","Legs"],
  ["rowing","Rowing","Conditioning"],
+ ["treadmill-run","Treadmill running","Conditioning"],
  ["lateral-raises","Lateral raises","Shoulders"],
  ["ball-slams","Ball slams","Conditioning"],
  ["landmine-press","Landmine press","Shoulders"],
