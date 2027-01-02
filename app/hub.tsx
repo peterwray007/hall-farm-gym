@@ -91,7 +91,7 @@ function Home(){
   <div className="gymWelcome">
    <h1>Hall Farm Gym</h1>
    <p style={{marginBottom:20}}>A private gym in Stapleford, Lincolnshire.</p>
-   <Link className="farmBtn" href="/calendar" style={{width:"min(100%, 300px)",alignSelf:"flex-start",justifyContent:"space-between",fontSize:19,padding:"19px 24px",marginBottom:24}}>Enquire today <span aria-hidden="true">→</span></Link>
+   <Link className="farmBtn" href="/calendar" style={{width:"min(100%, 350px)",alignSelf:"flex-start",justifyContent:"space-between",fontSize:20,padding:"16px 24px",marginBottom:24}}><div><strong style={{display:"block",fontSize:20,lineHeight:1.25}}>Personal training</strong><small style={{display:"block",fontSize:15,fontWeight:500,marginTop:4}}>Enquire today</small></div><span aria-hidden="true">→</span></Link>
    <div className="homeLinks">
     {[4,1,2].map(n=><a key={n} href={links[n][0]}>{n===2?"Group training":links[n][1]}<span aria-hidden="true">→</span></a>)}
     <a href="#workout-gallery">Workout gallery<span aria-hidden="true">↓</span></a>
