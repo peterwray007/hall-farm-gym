@@ -5,7 +5,7 @@ import {useState,useRef,useEffect} from "react"
 import {groupPacks,groupPrice} from "../lib/group-pricing"
 import "./hub.css"
 
-const links=[["/","Home"],["/personal-training","Personal training"],["/groups","Groups"],["/calendar","Enquire today"],["/memberships","Private gym memberships"],["/#workout-gallery","Workout gallery"]]
+const links=[["/","Home"],["/personal-training","Personal training"],["/groups","Groups"],["/calendar","Enquire today"],["/memberships","Private gym memberships"],["/#workout-gallery","Exercise ideas"]]
 function Poster({name}:{name:string}){
  return <a className="posterLink" href={'/training/'+name+'.webp'} target="_blank" rel="noopener"><img src={'/training/'+name+'.webp'} alt={name==="join"?"How to join Hall Farm Gym in GymPod. Open full size.":"WrayFitness training for longevity poster. Open full size."}/></a>
 }
